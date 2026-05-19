@@ -10,6 +10,13 @@ function ChevronDown() {
   )
 }
 
+function fieldClass(error: string) {
+  return `w-full px-4 py-2.5 rounded-xl bg-white border text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 transition-shadow ${
+    error
+      ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
+      : 'border-gray-200 focus:border-sky-400 focus:ring-sky-100'
+  }`
+}
 
 export default function CheckMyOptionsForm() {
   const [step, setStep] = useState(1)
@@ -19,8 +26,30 @@ export default function CheckMyOptionsForm() {
   const [abnActive, setAbnActive] = useState('')
 
   const [firstName, setFirstName] = useState('')
+  const [firstNameError, setFirstNameError] = useState('')
+
   const [mobile, setMobile] = useState('')
+  const [mobileError, setMobileError] = useState('')
+
   const [email, setEmail] = useState('')
+  const [emailError, setEmailError] = useState('')
+
+  function validateFirstName(v: string) {
+    return v.trim() ? '' : 'First name is required'
+  }
+
+  function validateMobile(v: string) {
+    const digits = v.replace(/\D/g, '')
+    if (!digits) return 'Mobile number is required'
+    if (!digits.startsWith('04')) return 'Must start with 04 (e.g. 0412 345 678)'
+    if (digits.length !== 10) return `Must be 10 digits — you've entered ${digits.length}`
+    return ''
+  }
+
+  function validateEmail(v: string) {
+    if (!v.trim()) return 'Email address is required'
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address'
+  }
 
   function handleNext() {
     if (financeFor && financeAmount && abnActive) setStep(2)
@@ -28,6 +57,14 @@ export default function CheckMyOptionsForm() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const fe = validateFirstName(firstName)
+    const me = validateMobile(mobile)
+    const ee = validateEmail(email)
+    setFirstNameError(fe)
+    setMobileError(me)
+    setEmailError(ee)
+    if (fe || me || ee) return
+    // proceed with submission
   }
 
   return (
@@ -35,7 +72,7 @@ export default function CheckMyOptionsForm() {
       {/* Top accent bar */}
       <div className="h-1.5 bg-gradient-to-r from-[#0ea5e9] to-[#38bdf8]" />
 
-      <div className="px-8 pt-6 pb-8">
+      <div className="px-5 sm:px-8 pt-6 pb-8">
         {/* Progress bars */}
         <div className="flex gap-2 mb-8">
           <div className="h-0.5 flex-1 bg-[#0ea5e9] rounded-full" />
@@ -125,7 +162,7 @@ export default function CheckMyOptionsForm() {
             </button>
           </>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             <button
               type="button"
               onClick={() => setStep(1)}
@@ -145,11 +182,12 @@ export default function CheckMyOptionsForm() {
                 <input
                   type="text"
                   value={firstName}
-                  onChange={e => setFirstName(e.target.value)}
+                  onChange={e => { setFirstName(e.target.value); if (firstNameError) setFirstNameError(validateFirstName(e.target.value)) }}
+                  onBlur={() => setFirstNameError(validateFirstName(firstName))}
                   placeholder="Luke Smith"
-                  required
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition-shadow"
+                  className={fieldClass(firstNameError)}
                 />
+                {firstNameError && <p className="mt-1.5 text-xs text-red-500">{firstNameError}</p>}
               </div>
 
               <div>
@@ -159,11 +197,17 @@ export default function CheckMyOptionsForm() {
                 <input
                   type="tel"
                   value={mobile}
-                  onChange={e => setMobile(e.target.value)}
+                  onChange={e => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, 10)
+                    const formatted = digits.replace(/^(\d{4})(\d{3})(\d{0,3}).*/, '$1 $2 $3').trim()
+                    setMobile(formatted)
+                    if (mobileError) setMobileError(validateMobile(formatted))
+                  }}
+                  onBlur={() => setMobileError(validateMobile(mobile))}
                   placeholder="0412 345 678"
-                  required
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition-shadow"
+                  className={fieldClass(mobileError)}
                 />
+                {mobileError && <p className="mt-1.5 text-xs text-red-500">{mobileError}</p>}
               </div>
 
               <div>
@@ -173,17 +217,14 @@ export default function CheckMyOptionsForm() {
                 <input
                   type="email"
                   value={email}
-                  onChange={e => setEmail(e.target.value)}
+                  onChange={e => { setEmail(e.target.value); if (emailError) setEmailError(validateEmail(e.target.value)) }}
+                  onBlur={() => setEmailError(validateEmail(email))}
                   placeholder="luke@gmail.com"
-                  required
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition-shadow"
+                  className={fieldClass(emailError)}
                 />
+                {emailError && <p className="mt-1.5 text-xs text-red-500">{emailError}</p>}
               </div>
             </div>
-
-            <p className="mt-5 text-sm text-gray-500 flex items-center gap-1.5">
-              <span>🔒</span> 100% Credit Score Safe
-            </p>
 
             <button
               type="submit"

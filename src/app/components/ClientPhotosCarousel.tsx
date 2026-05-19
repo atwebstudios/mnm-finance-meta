@@ -1,37 +1,52 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Image from 'next/image'
 
 const images = [
-  { src: '/fb-chat1.png',  alt: 'Kylie — new ute financed',        type: 'chat'  },
-  { src: '/fb-chat2.png',  alt: 'James — truck all sorted',         type: 'chat'  },
-  { src: '/fb-chat3.png',  alt: 'Daniel — loan approved',           type: 'chat'  },
-  { src: '/mail-box1.png', alt: 'Ryan Thompson — truck settled',    type: 'email' },
-  { src: '/mail-box2.png', alt: 'Michael Harris — truck picked up', type: 'email' },
+  { src: '/fb-chat1.png',  alt: 'Kylie — new ute financed'        },
+  { src: '/fb-chat2.png',  alt: 'James — truck all sorted'         },
+  { src: '/fb-chat3.png',  alt: 'Daniel — loan approved'           },
+  { src: '/mail-box1.png', alt: 'Ryan Thompson — truck settled'    },
+  { src: '/mail-box2.png', alt: 'Michael Harris — truck picked up' },
 ]
 
-const VISIBLE = 3
-const N = images.length // 5
-
-// Prepend last VISIBLE clones + append first VISIBLE clones for seamless loop
-// [img2,img3,img4, img0,img1,img2,img3,img4, img0,img1,img2]
-//  ← prepended →  ←———— originals ————→  ←— appended —→
-const extended = [
-  ...images.slice(N - VISIBLE),
-  ...images,
-  ...images.slice(0, VISIBLE),
-]
-
-const START   = VISIBLE            // index 3  — first real position
-const END_POS = VISIBLE + N - 1   // index 7  — last real position
-const JUMP_FWD_TRIGGER  = extended.length - VISIBLE  // index 8  — after end clones
-const JUMP_BWD_TRIGGER  = 0                          // index 0  — before start clones
+const N = images.length
 
 export default function ClientPhotosCarousel() {
-  const [current,     setCurrent]     = useState(START)
-  const [isAnimated,  setIsAnimated]  = useState(true)
-  const [busy,        setBusy]        = useState(false)
+  const [visibleCount, setVisibleCount] = useState(3)
+  const [current, setCurrent] = useState(3)
+  const [isAnimated, setIsAnimated] = useState(true)
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    function update() {
+      const w = window.innerWidth
+      const next = w < 640 ? 1 : w < 1024 ? 2 : 3
+      setVisibleCount(prev => {
+        if (prev !== next) {
+          setCurrent(next)
+          setIsAnimated(false)
+        }
+        return next
+      })
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const { extended, START, END_POS, JUMP_FWD_TRIGGER } = useMemo(() => {
+    const ext = [
+      ...images.slice(N - visibleCount),
+      ...images,
+      ...images.slice(0, visibleCount),
+    ]
+    const start = visibleCount
+    const endPos = visibleCount + N - 1
+    const jumpFwd = ext.length - visibleCount
+    return { extended: ext, START: start, END_POS: endPos, JUMP_FWD_TRIGGER: jumpFwd }
+  }, [visibleCount])
 
   const go = (dir: 1 | -1) => {
     if (busy) return
@@ -40,27 +55,23 @@ export default function ClientPhotosCarousel() {
     setTimeout(() => setBusy(false), 520)
   }
 
-  // Silent jump after transition ends
   useEffect(() => {
     if (current === JUMP_FWD_TRIGGER) {
-      // Showing [img0*,img1*,img2*] — looks same as START
       const t = setTimeout(() => {
         setIsAnimated(false)
         setCurrent(START)
       }, 500)
       return () => clearTimeout(t)
     }
-    if (current === JUMP_BWD_TRIGGER) {
-      // Showing [img2*,img3*,img4*] — looks same as END_POS - VISIBLE + 1 = 5
+    if (current === 0) {
       const t = setTimeout(() => {
         setIsAnimated(false)
-        setCurrent(END_POS - VISIBLE + 1) // = 5
+        setCurrent(END_POS - visibleCount + 1)
       }, 500)
       return () => clearTimeout(t)
     }
-  }, [current])
+  }, [current, JUMP_FWD_TRIGGER, START, END_POS, visibleCount])
 
-  // Re-enable animation one tick after silent jump
   useEffect(() => {
     if (!isAnimated) {
       const t = setTimeout(() => setIsAnimated(true), 30)
@@ -68,8 +79,7 @@ export default function ClientPhotosCarousel() {
     }
   }, [isAnimated])
 
-  // Active dot: map any current back to 0–(N-1)
-  const activeDot = ((current - VISIBLE) % N + N) % N
+  const activeDot = ((current - visibleCount) % N + N) % N
 
   return (
     <div className="relative">
@@ -88,19 +98,23 @@ export default function ClientPhotosCarousel() {
         <div
           className="flex"
           style={{
-            transform: `translateX(-${current * (100 / VISIBLE)}%)`,
+            transform: `translateX(-${current * (100 / visibleCount)}%)`,
             transition: isAnimated ? 'transform 0.5s ease-in-out' : 'none',
           }}
         >
           {extended.map((img, i) => (
-            <div key={i} className="flex-shrink-0 w-1/3 px-2">
-              <div className="relative rounded-2xl overflow-hidden shadow-md border border-gray-100 h-[500px] bg-gray-50">
+            <div
+              key={i}
+              className="flex-shrink-0 px-2"
+              style={{ width: `${100 / visibleCount}%` }}
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-md border border-gray-100 h-[420px] sm:h-[460px] lg:h-[500px] bg-gray-50">
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
                   className="object-contain object-top p-2"
-                  sizes="480px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
                 />
               </div>
             </div>

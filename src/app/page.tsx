@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import CheckMyOptionsForm from './components/CheckMyOptionsForm'
 import FAQSection from './components/FAQSection'
 import ClientPhotosCarousel from './components/ClientPhotosCarousel'
@@ -115,8 +116,8 @@ export default function Home() {
             <img
               src="/mnm_logo.png"
               alt="M&amp;M Finance logo"
-              height={60}
-              style={{ height: 60, width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
+              className="h-10 md:h-14 w-auto object-contain"
+              style={{ mixBlendMode: 'multiply' }}
             />
           </div>
           <a
@@ -150,7 +151,7 @@ export default function Home() {
           }}
         />
 
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 
           {/* Left — prose */}
           <div>
@@ -171,12 +172,11 @@ export default function Home() {
 
             {/* Subtext */}
             <p className="text-gray-600 text-lg mb-8 max-w-md leading-relaxed">
-              We <strong className="text-gray-900">guarantee</strong> the <strong className="text-gray-900">best</strong> rate and <strong className="text-gray-900">lowest</strong>{' '}
-              repayments, <strong className="text-gray-900">without</strong> any risk to your credit score.
+              We guarantee the best rate and lowest repayments, without any risk to your credit score.
             </p>
 
             {/* Feature chips + Google badge */}
-            <div className="flex items-center gap-8 mb-10">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 mb-10">
               <div className="flex flex-col gap-2.5">
                 {['✓ Same-day approval', '✓ Beat Rate Guarantee', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
@@ -221,7 +221,7 @@ export default function Home() {
               { value: '$0', label: 'Hidden fees, ever' },
             ].map(stat => (
               <div key={stat.value}>
-                <p className="text-5xl font-bold text-[#0f172a] leading-none">{stat.value}</p>
+                <p className="text-4xl md:text-5xl font-bold text-[#0f172a] leading-none">{stat.value}</p>
                 <p className="text-gray-500 text-sm mt-2">{stat.label}</p>
               </div>
             ))}
@@ -308,7 +308,7 @@ export default function Home() {
             {/* Left — heading + CTA */}
             <div className="md:col-span-3">
               <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#0ea5e9] mb-5">Why M&amp;M Finance</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight mb-6">
                 Fast. Flexible.<br />Built for business owners.
               </h2>
               <p className="text-gray-500 text-base leading-relaxed mb-10 max-w-md">
@@ -385,7 +385,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
             {[
               {
                 num: '01',
@@ -411,7 +411,7 @@ export default function Home() {
               <div key={step.num} className="relative">
                 {/* Connector line on desktop */}
                 {index < 3 && (
-                  <div className="hidden md:block absolute top-[18px] left-[calc(50%+18px)] right-0 h-px bg-sky-200 z-0" />
+                  <div className="hidden lg:block absolute top-[18px] left-[calc(50%+18px)] right-0 h-px bg-sky-200 z-0" />
                 )}
                 <div className="bg-white border border-sky-100 rounded-2xl p-6 m-2 relative z-10 shadow-sm">
                   <div className="w-9 h-9 rounded-full bg-[#0ea5e9] flex items-center justify-center mb-5 flex-shrink-0">
@@ -427,11 +427,11 @@ export default function Home() {
       </section>
 
       {/* ── M&M ADVANTAGE ── */}
-      <section className="py-24 px-6 md:px-12 relative overflow-hidden bg-white">
+      <section className="py-16 md:py-24 px-6 md:px-12 relative overflow-hidden bg-white">
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 10% 60%, rgba(14,165,233,0.05) 0%, transparent 50%), radial-gradient(ellipse at 90% 30%, rgba(56,189,248,0.04) 0%, transparent 50%)' }} />
 
         <div className="max-w-6xl mx-auto relative">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
             <div>
               <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#0ea5e9]">The Advantage</span>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
@@ -491,7 +491,7 @@ export default function Home() {
       </section>
 
       {/* ── WHY AUSSIES TRUST US ── */}
-      <section className="py-24 overflow-hidden bg-[#f8fafc]">
+      <section className="py-16 md:py-24 overflow-hidden bg-[#f8fafc]">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <div className="text-center mb-14">
             <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#0ea5e9]">Social Proof</span>
@@ -515,11 +515,11 @@ export default function Home() {
       </section>
 
       {/* ── RECENT CLIENT WORDS ── */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-16 md:py-24 bg-white overflow-hidden">
         <div className="px-6 md:px-12 max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#0ea5e9] mb-4">Client Stories</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight whitespace-nowrap">
+            <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
               Real clients. Real results.
             </h2>
             <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
@@ -530,8 +530,71 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── HAPPY CLIENTS ── */}
+      <section className="py-16 md:py-24 px-6 md:px-12 bg-[#f8fafc]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#0ea5e9]">Happy Clients</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
+              Real business owners.<br />Real vehicles financed.
+            </h2>
+            <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
+              Every approval is someone getting back to work faster. Here are two of our recent clients.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+
+            {/* Card 1 — Truck */}
+            <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
+              <Image
+                src="/happy-client-truck.png"
+                alt="Jason — Isuzu truck financed"
+                fill
+                className="object-cover object-[35%_50%] lg:object-center transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
+              <div className="absolute top-5 left-5">
+                <span className="inline-flex items-center gap-1.5 bg-[#0ea5e9] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                  ✓ Settled
+                </span>
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-7">
+                <p className="text-white font-bold text-xl mb-1">Jason M.</p>
+                <p className="text-white/70 text-sm mb-3">Isuzu FVZ Truck · Approved in 3 hours</p>
+                <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Couldn&rsquo;t believe how fast it all happened. Applied in the morning, had the keys by afternoon.&rdquo;</p>
+              </div>
+            </div>
+
+            {/* Card 2 — Ute */}
+            <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
+              <Image
+                src="/happy-client-ute.png"
+                alt="Raj — ute financed"
+                fill
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
+              <div className="absolute top-5 left-5">
+                <span className="inline-flex items-center gap-1.5 bg-[#0ea5e9] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                  ✓ Settled
+                </span>
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-7">
+                <p className="text-white font-bold text-xl mb-1">Raj K.</p>
+                <p className="text-white/70 text-sm mb-3">Holden Colorado Ute · Zero deposit</p>
+                <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Got the ute I needed for work with zero deposit. M&amp;M Finance made the whole thing dead easy.&rdquo;</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* ── PRE-CONTACT CTA ── */}
-      <section className="relative py-20 px-6 md:px-12 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%)' }}>
+      <section className="relative py-14 md:py-20 px-6 md:px-12 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%)' }}>
         {/* Decorative rings */}
         <div className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full border border-white/10 pointer-events-none" />
         <div className="absolute -right-8 top-8 w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none" />
@@ -543,11 +606,11 @@ export default function Home() {
 
           {/* Left — text + CTA */}
           <div>
-            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-5 text-white/60">Before You Decide</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
+            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-5 text-white">Before You Decide</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
               Before you talk<br />to a bank,<br />talk to us
             </h2>
-            <p className="text-white/70 text-base mb-10 leading-relaxed max-w-sm">
+            <p className="text-white/90 text-base mb-10 leading-relaxed max-w-sm">
               Whether the car or truck is on the lot or still being negotiated, we&apos;ll line up finance that fits your needs and doesn&apos;t box you in later.
             </p>
             <div className="flex flex-col items-start gap-5">
@@ -562,14 +625,14 @@ export default function Home() {
                   </svg>
                 </span>
               </a>
-              <div className="inline-flex items-center gap-3 bg-white/15 border border-white/20 rounded-2xl px-4 py-3">
+              <div className="inline-flex items-center gap-3 bg-white border border-white/20 rounded-2xl px-4 py-3 shadow-sm">
                 <GoogleG />
                 <div>
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-white font-bold text-sm">5.0</span>
+                    <span className="text-[#0ea5e9] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
-                  <p className="text-white/55 text-xs">Based on 84 Google reviews</p>
+                  <p className="text-gray-500 text-xs">Based on 84 Google reviews</p>
                 </div>
               </div>
             </div>
@@ -621,7 +684,7 @@ export default function Home() {
                     <span className="text-white font-bold text-xl leading-none">{card.stat}</span>
                     <span className="text-white font-semibold text-sm">{card.title}</span>
                   </div>
-                  <p className="text-white/55 text-xs leading-relaxed">{card.sub}</p>
+                  <p className="text-white/80 text-xs leading-relaxed">{card.sub}</p>
                 </div>
               </div>
             ))}
@@ -630,7 +693,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-24 px-6 md:px-12 bg-[#f8fafc]">
+      <section className="py-16 md:py-24 px-6 md:px-12 bg-[#f8fafc]">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#0ea5e9]">FAQ</span>
@@ -648,7 +711,7 @@ export default function Home() {
         <div className="h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(14,165,233,0.5), transparent)' }} />
 
         {/* Main columns */}
-        <div className="max-w-6xl mx-auto px-6 md:px-12 pt-16 pb-10">
+        <div className="max-w-6xl mx-auto px-6 md:px-12 pt-12 md:pt-16 pb-10">
           <div className="grid md:grid-cols-2 gap-12 items-center mb-14">
 
             {/* Brand column */}
@@ -672,7 +735,7 @@ export default function Home() {
             {/* Get in touch */}
             <div className="md:text-right">
               <p className="text-white/50 text-xs font-bold tracking-widest uppercase mb-3">Get In Touch</p>
-              <p className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-6 leading-tight">
+              <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-6 leading-tight">
                 Ready to get your<br />best rate today?
               </p>
               <a
