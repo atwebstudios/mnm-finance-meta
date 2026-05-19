@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "M&M Finance — Car & Truck Finance Specialists",
   description: "Find out what your car or truck loan should cost in 2 minutes. We guarantee the best rate and lowest repayments, without any risk to your credit score.",
+  icons: {
+    icon: '/fav.png',
+  },
 };
 
 export default function RootLayout({
