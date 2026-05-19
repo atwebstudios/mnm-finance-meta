@@ -616,7 +616,7 @@ export default function Home() {
             <div className="flex flex-col items-start gap-5">
               <a
                 href="#form"
-                className="inline-flex items-center gap-3 bg-white hover:bg-gray-50 text-[#0284c7] font-bold px-8 py-4 rounded-full transition-all text-base shadow-xl shadow-sky-900/30 hover:shadow-2xl hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 sm:gap-3 bg-white hover:bg-gray-50 text-[#0284c7] font-bold px-5 py-3.5 sm:px-8 sm:py-4 rounded-full transition-all text-sm sm:text-base whitespace-nowrap shadow-xl shadow-sky-900/30 hover:shadow-2xl hover:scale-[1.02]"
               >
                 Get My Best Rate Now
                 <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 bg-[#0ea5e9]/15">
