@@ -14,7 +14,7 @@ function fieldClass(error: string) {
   return `w-full px-4 py-2.5 rounded-xl bg-white border text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 transition-shadow ${
     error
       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
-      : 'border-gray-200 focus:border-sky-400 focus:ring-sky-100'
+      : 'border-gray-200 focus:border-emerald-400 focus:ring-emerald-100'
   }`
 }
 
@@ -70,13 +70,13 @@ export default function CheckMyOptionsForm() {
   return (
     <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden max-w-2xl mx-auto">
       {/* Top accent bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#0ea5e9] to-[#38bdf8]" />
+      <div className="h-1.5 bg-gradient-to-r from-[#059669] to-[#34d399]" />
 
       <div className="px-5 sm:px-8 pt-6 pb-8">
         {/* Progress bars */}
         <div className="flex gap-2 mb-8">
-          <div className="h-0.5 flex-1 bg-[#0ea5e9] rounded-full" />
-          <div className={`h-0.5 flex-1 rounded-full transition-colors duration-300 ${step === 2 ? 'bg-[#0ea5e9]' : 'bg-gray-200'}`} />
+          <div className="h-0.5 flex-1 bg-[#059669] rounded-full" />
+          <div className={`h-0.5 flex-1 rounded-full transition-colors duration-300 ${step === 2 ? 'bg-[#059669]' : 'bg-gray-200'}`} />
         </div>
 
         {step === 1 ? (
@@ -92,7 +92,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={financeFor}
                     onChange={e => setFinanceFor(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="car">Car</option>
@@ -116,7 +116,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={financeAmount}
                     onChange={e => setFinanceAmount(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="u50k">Under $50,000</option>
@@ -138,7 +138,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={abnActive}
                     onChange={e => setAbnActive(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="lt6m">Less than 6 months</option>
@@ -156,7 +156,7 @@ export default function CheckMyOptionsForm() {
             <button
               onClick={handleNext}
               disabled={!financeFor || !financeAmount || !abnActive}
-              className="w-full mt-6 bg-[#0ea5e9] hover:bg-[#0284c7] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
+              className="w-full mt-6 bg-[#059669] hover:bg-[#047857] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
             >
               Next →
             </button>
@@ -228,7 +228,7 @@ export default function CheckMyOptionsForm() {
 
             <button
               type="submit"
-              className="w-full mt-5 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
+              className="w-full mt-5 bg-[#059669] hover:bg-[#047857] text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
             >
               See My Options →
             </button>

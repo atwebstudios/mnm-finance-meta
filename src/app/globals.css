@@ -26,8 +26,8 @@ body {
 }
 
 ::selection {
-  background: #bae6fd;
-  color: #0c2d48;
+  background: #a7f3d0;
+  color: #064e3b;
 }
 
 @keyframes scroll-badges {
