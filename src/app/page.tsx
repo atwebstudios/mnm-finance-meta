@@ -33,7 +33,7 @@ export default function CarLoanPage() {
         <div
           className="pointer-events-none absolute -top-32 -right-32 w-[700px] h-[700px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #059669 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #005f78 0%, transparent 65%)',
             opacity: 0.06,
           }}
         />
@@ -41,7 +41,7 @@ export default function CarLoanPage() {
         <div
           className="pointer-events-none absolute bottom-0 -left-32 w-[600px] h-[600px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #34d399 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #22d3ee 0%, transparent 65%)',
             opacity: 0.05,
           }}
         />
@@ -50,7 +50,7 @@ export default function CarLoanPage() {
           {/* Left — prose */}
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="text-sm font-semibold bg-[#d1fae5] text-[#065f46] rounded-full px-4 py-2">
+              <span className="text-sm font-semibold bg-[#d0eef5] text-[#002d3d] rounded-full px-4 py-2">
                 Rates From 6.24%
               </span>
               <span className="text-sm font-medium text-gray-400 border border-gray-200 rounded-full px-4 py-2">
@@ -68,10 +68,10 @@ export default function CarLoanPage() {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 mb-10">
               <div className="flex flex-col gap-2.5">
-                {['✓ Same-day approval', '✓ Beat Rate Guarantee', '✓ 100% Credit Score Safe'].map(chip => (
+                {['✓ Same-day approval', '✓ Market Leading Rate', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
                     key={chip}
-                    className="text-sm text-[#059669] border border-[#059669]/40 rounded-full px-4 py-2 font-medium w-fit"
+                    className="text-sm text-[#005f78] border border-[#005f78]/40 rounded-full px-4 py-2 font-medium w-fit"
                   >
                     {chip}
                   </span>
@@ -83,7 +83,7 @@ export default function CarLoanPage() {
                 <div>
                   <p className="text-xs text-gray-500 leading-none mb-1.5">Rating</p>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="text-[#059669] font-bold text-sm">5.0</span>
+                    <span className="text-[#005f78] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
                   <p className="text-xs text-gray-400">Based on 84 reviews</p>

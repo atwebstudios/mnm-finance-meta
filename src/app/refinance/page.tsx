@@ -1,6 +1,37 @@
 import CheckMyOptionsForm from '../components/CheckMyOptionsForm'
 import SharedSections from '../components/SharedSections'
 
+const refinanceFaqs = [
+  {
+    q: 'When should I consider refinancing my car or truck loan?',
+    a: 'Refinancing makes sense when interest rates have dropped since you took out your original loan, your credit profile has improved, or you were locked into dealer-arranged finance at a higher rate. Even a small rate reduction on a large commercial vehicle loan can save thousands over the term. We run the numbers and tell you exactly whether it\'s worth it before you commit to anything.',
+  },
+  {
+    q: 'Will refinancing affect my credit score?',
+    a: 'Our initial assessment involves no hard credit enquiry — so checking your options with us is completely risk-free. A hard enquiry only occurs once you proceed with a formal application, at which point the benefit of a lower rate far outweighs any temporary impact on your score.',
+  },
+  {
+    q: 'How much can I actually save by refinancing?',
+    a: 'Savings depend on your current rate, remaining balance, and loan term. On an $80,000 truck loan, a 1.5% rate reduction can save over $6,000 in interest across a 5-year term. We\'ll give you a clear side-by-side comparison of your current deal versus what we can find before you make any decision.',
+  },
+  {
+    q: 'Are there exit fees on my current loan?',
+    a: 'It depends on your existing lender and loan product. Some loans carry break costs or early termination fees, particularly fixed-rate products. We\'ll help you factor these into the calculation so you can see the true net saving before deciding to proceed.',
+  },
+  {
+    q: 'Can I refinance a loan that was arranged through a dealership?',
+    a: 'Yes — and this is one of the most common reasons clients come to us. Dealer finance is often arranged at a higher rate because dealers receive commissions from specific lenders. Refinancing through us means your file goes to multiple lenders competing on merit, not commission.',
+  },
+  {
+    q: 'Can I refinance if I have missed payments or bad credit?',
+    a: 'It depends on your situation. If you have recently missed payments, some lenders may decline, but we work with multiple lenders including specialists in impaired credit. In many cases we can still find a workable solution. Talk to us and we will assess your full financial position honestly.',
+  },
+  {
+    q: 'How long does the refinancing process take?',
+    a: 'Once we have your details and current loan information, we can typically have an approval within 4 hours. Settlement — where your old loan is paid out and the new one established — usually takes 24–48 hours from approval, depending on the lender.',
+  },
+]
+
 function GoogleG() {
   return (
     <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -37,14 +68,14 @@ export default function RefinancePage() {
         <div
           className="pointer-events-none absolute -top-32 -right-32 w-[700px] h-[700px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #059669 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #005f78 0%, transparent 65%)',
             opacity: 0.06,
           }}
         />
         <div
           className="pointer-events-none absolute bottom-0 -left-32 w-[600px] h-[600px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #34d399 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #22d3ee 0%, transparent 65%)',
             opacity: 0.05,
           }}
         />
@@ -53,7 +84,7 @@ export default function RefinancePage() {
           {/* Left — prose */}
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="text-sm font-semibold bg-[#d1fae5] text-[#065f46] rounded-full px-4 py-2">
+              <span className="text-sm font-semibold bg-[#d0eef5] text-[#002d3d] rounded-full px-4 py-2">
                 Rates From 5.89%
               </span>
               <span className="text-sm font-medium text-gray-400 border border-gray-200 rounded-full px-4 py-2">
@@ -71,10 +102,10 @@ export default function RefinancePage() {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 mb-10">
               <div className="flex flex-col gap-2.5">
-                {['✓ Lower your monthly repayments', '✓ Beat Rate Guarantee', '✓ 100% Credit Score Safe'].map(chip => (
+                {['✓ Lower your monthly repayments', '✓ Market Leading Rate', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
                     key={chip}
-                    className="text-sm text-[#059669] border border-[#059669]/40 rounded-full px-4 py-2 font-medium w-fit"
+                    className="text-sm text-[#005f78] border border-[#005f78]/40 rounded-full px-4 py-2 font-medium w-fit"
                   >
                     {chip}
                   </span>
@@ -85,7 +116,7 @@ export default function RefinancePage() {
                 <div>
                   <p className="text-xs text-gray-500 leading-none mb-1.5">Rating</p>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="text-[#059669] font-bold text-sm">5.0</span>
+                    <span className="text-[#005f78] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
                   <p className="text-xs text-gray-400">Based on 84 reviews</p>
@@ -101,7 +132,7 @@ export default function RefinancePage() {
         </div>
       </section>
 
-      <SharedSections />
+      <SharedSections hideClientSections faqs={refinanceFaqs} />
     </div>
   )
 }

@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "I've received a finance quote elsewhere. Can you beat it?",
-    a: "That's exactly what we do. We have a Beat Rate Guarantee — if you've received a finance offer, bring it to us and we'll go to our full panel of multiple lenders to beat it.",
+    a: "That's exactly what we do. We guarantee market-leading rates — if you've received a finance offer elsewhere, bring it to us and we'll go to our full panel of multiple lenders to find you a sharper deal.",
   },
   {
     q: 'Can I pay out the loan early?',
@@ -33,12 +33,15 @@ const faqs = [
   },
 ]
 
-export default function FAQSection() {
+type FAQ = { q: string; a: string }
+
+export default function FAQSection({ faqs: customFaqs }: { faqs?: FAQ[] } = {}) {
+  const items = customFaqs ?? faqs
   const [open, setOpen] = useState<number | null>(null)
 
   return (
     <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-      {faqs.map((faq, i) => (
+      {items.map((faq, i) => (
         <div key={i} className={`border-b border-gray-100 last:border-b-0`}>
           <button
             className="w-full flex items-center justify-between px-8 py-6 text-left hover:bg-gray-50 transition-colors"
@@ -48,7 +51,7 @@ export default function FAQSection() {
             <span
               className={`w-8 h-8 rounded-full border flex items-center justify-center flex-shrink-0 transition-colors text-base font-light leading-none ${
                 open === i
-                  ? 'bg-[#059669] border-[#059669] text-white'
+                  ? 'bg-[#005f78] border-[#005f78] text-white'
                   : 'border-gray-300 text-gray-400 bg-white'
               }`}
             >

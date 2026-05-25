@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function ChevronDown() {
   return (
@@ -14,12 +14,19 @@ function fieldClass(error: string) {
   return `w-full px-4 py-2.5 rounded-xl bg-white border text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 transition-shadow ${
     error
       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
-      : 'border-gray-200 focus:border-emerald-400 focus:ring-emerald-100'
+      : 'border-gray-200 focus:border-[#005f78] focus:ring-[#d0eef5]'
   }`
 }
 
 export default function CheckMyOptionsForm() {
   const [step, setStep] = useState(1)
+  const [toast, setToast] = useState(false)
+
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(false), 4000)
+    return () => clearTimeout(t)
+  }, [toast])
 
   const [financeFor, setFinanceFor] = useState('')
   const [financeAmount, setFinanceAmount] = useState('')
@@ -55,7 +62,7 @@ export default function CheckMyOptionsForm() {
     if (financeFor && financeAmount && abnActive) setStep(2)
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: { preventDefault(): void }) {
     e.preventDefault()
     const fe = validateFirstName(firstName)
     const me = validateMobile(mobile)
@@ -64,19 +71,48 @@ export default function CheckMyOptionsForm() {
     setMobileError(me)
     setEmailError(ee)
     if (fe || me || ee) return
-    // proceed with submission
+    setToast(true)
   }
 
   return (
+    <>
+      {/* Toast */}
+      <div
+        className={`fixed top-[68px] md:top-[80px] right-6 z-[9999] pointer-events-none transition-all duration-500 ${
+          toast ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+        }`}
+      >
+      <div className="flex items-start gap-3 bg-white border border-gray-100 rounded-2xl shadow-2xl px-5 py-4 w-[320px] pointer-events-auto">
+        <span className="w-8 h-8 rounded-full bg-[#005f78] flex items-center justify-center flex-shrink-0 mt-0.5">
+          <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <div>
+          <p className="font-semibold text-[#0f172a] text-sm leading-tight">We&apos;ve got your details!</p>
+          <p className="text-gray-500 text-xs mt-1 leading-relaxed">One of our brokers will call you within 5 minutes.</p>
+        </div>
+        <button
+          onClick={() => setToast(false)}
+          className="ml-auto text-gray-300 hover:text-gray-500 transition-colors flex-shrink-0"
+          aria-label="Dismiss"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      </div>
+
     <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden max-w-2xl mx-auto">
       {/* Top accent bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#059669] to-[#34d399]" />
+      <div className="h-1.5 bg-gradient-to-r from-[#005f78] to-[#22d3ee]" />
 
       <div className="px-5 sm:px-8 pt-6 pb-8">
         {/* Progress bars */}
         <div className="flex gap-2 mb-8">
-          <div className="h-0.5 flex-1 bg-[#059669] rounded-full" />
-          <div className={`h-0.5 flex-1 rounded-full transition-colors duration-300 ${step === 2 ? 'bg-[#059669]' : 'bg-gray-200'}`} />
+          <div className="h-0.5 flex-1 bg-[#005f78] rounded-full" />
+          <div className={`h-0.5 flex-1 rounded-full transition-colors duration-300 ${step === 2 ? 'bg-[#005f78]' : 'bg-gray-200'}`} />
         </div>
 
         {step === 1 ? (
@@ -92,7 +128,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={financeFor}
                     onChange={e => setFinanceFor(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="car">Car</option>
@@ -116,7 +152,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={financeAmount}
                     onChange={e => setFinanceAmount(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="u50k">Under $50,000</option>
@@ -138,7 +174,7 @@ export default function CheckMyOptionsForm() {
                   <select
                     value={abnActive}
                     onChange={e => setAbnActive(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 cursor-pointer pr-10 transition-shadow"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
                     <option value="lt6m">Less than 6 months</option>
@@ -156,7 +192,7 @@ export default function CheckMyOptionsForm() {
             <button
               onClick={handleNext}
               disabled={!financeFor || !financeAmount || !abnActive}
-              className="w-full mt-6 bg-[#059669] hover:bg-[#047857] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
+              className="w-full mt-6 bg-[#005f78] hover:bg-[#004d62] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
             >
               Next →
             </button>
@@ -228,7 +264,7 @@ export default function CheckMyOptionsForm() {
 
             <button
               type="submit"
-              className="w-full mt-5 bg-[#059669] hover:bg-[#047857] text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
+              className="w-full mt-5 bg-[#005f78] hover:bg-[#004d62] text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors text-base shadow-sm"
             >
               See My Options →
             </button>
@@ -237,5 +273,6 @@ export default function CheckMyOptionsForm() {
 
       </div>
     </div>
+    </>
   )
 }

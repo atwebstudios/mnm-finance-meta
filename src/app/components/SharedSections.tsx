@@ -35,10 +35,10 @@ function ArrowIcon() {
 function NetworkIcon() {
   return (
     <svg width="48" height="48" viewBox="0 0 72 72">
-      <circle cx="22" cy="22" r="18" fill="#059669" />
-      <circle cx="50" cy="22" r="18" fill="#059669" />
-      <circle cx="22" cy="50" r="18" fill="#a7f3d0" opacity="0.7" />
-      <circle cx="50" cy="50" r="18" fill="#059669" />
+      <circle cx="22" cy="22" r="18" fill="#005f78" />
+      <circle cx="50" cy="22" r="18" fill="#005f78" />
+      <circle cx="22" cy="50" r="18" fill="#cffafe" opacity="0.7" />
+      <circle cx="50" cy="50" r="18" fill="#005f78" />
     </svg>
   )
 }
@@ -53,7 +53,7 @@ function SpeedIcon() {
           y={i % 2 === 0 ? 5 : 20}
           width="7"
           height={i % 2 === 0 ? 52 : 37}
-          fill={i % 2 === 0 ? '#059669' : '#a7f3d0'}
+          fill={i % 2 === 0 ? '#005f78' : '#cffafe'}
           opacity={i % 2 === 0 ? 1 : 0.6}
           rx="2"
         />
@@ -67,13 +67,13 @@ function DonutIcon() {
   const circ = 2 * Math.PI * r
   return (
     <svg width="48" height="48" viewBox="0 0 72 72">
-      <circle cx="36" cy="36" r={r} fill="none" stroke="#a7f3d0" strokeWidth="12" opacity="0.5" />
+      <circle cx="36" cy="36" r={r} fill="none" stroke="#cffafe" strokeWidth="12" opacity="0.5" />
       <circle
         cx="36"
         cy="36"
         r={r}
         fill="none"
-        stroke="#059669"
+        stroke="#005f78"
         strokeWidth="12"
         strokeDasharray={`${circ * 0.25} ${circ * 0.75}`}
         strokeLinecap="round"
@@ -83,11 +83,19 @@ function DonutIcon() {
   )
 }
 
-export default function SharedSections() {
+type FAQ = { q: string; a: string }
+
+export default function SharedSections({
+  hideClientSections,
+  faqs,
+}: {
+  hideClientSections?: boolean
+  faqs?: FAQ[]
+} = {}) {
   return (
     <>
       {/* ── TICKER ── */}
-      <div className="py-4 overflow-hidden" style={{ background: '#064e3b' }}>
+      <div className="py-4 overflow-hidden" style={{ background: '#002333' }}>
         <div
           className="flex items-center gap-16 text-white font-semibold text-xs tracking-[0.2em] uppercase whitespace-nowrap"
           style={{ animation: 'scroll-badges 40s linear infinite', width: 'max-content' }}
@@ -155,7 +163,7 @@ export default function SharedSections() {
             </div>
 
             {/* MnM Finance */}
-            <div className="bg-[#059669] rounded-3xl p-8 shadow-lg shadow-emerald-200">
+            <div className="bg-[#005f78] rounded-3xl p-8 shadow-lg shadow-[#b8d8ee]">
               <h3 className="text-xl font-bold text-white mb-7">M&amp;M Finance</h3>
               <ul className="space-y-4 mb-8">
                 {[
@@ -181,7 +189,7 @@ export default function SharedSections() {
           <div className="mt-10 text-center">
             <p className="text-2xl font-bold text-[#0f172a] inline-block relative">
               4 hours average approval
-              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#059669] rounded-full" />
+              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#005f78] rounded-full" />
             </p>
           </div>
         </div>
@@ -193,7 +201,7 @@ export default function SharedSections() {
           <div className="grid md:grid-cols-5 gap-12 items-center">
             {/* Left — heading + CTA */}
             <div className="md:col-span-3">
-              <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#059669] mb-5">Why M&amp;M Finance</span>
+              <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#005f78] mb-5">Why M&amp;M Finance</span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight mb-6">
                 Fast. Flexible.<br />Built for business owners.
               </h2>
@@ -203,7 +211,7 @@ export default function SharedSections() {
               <div className="flex flex-wrap items-center gap-5">
                 <a
                   href="#form"
-                  className="inline-flex items-center gap-3 bg-[#059669] hover:bg-[#047857] text-white font-semibold px-6 py-3.5 rounded-full transition-colors text-sm shadow-sm shadow-emerald-200"
+                  className="inline-flex items-center gap-3 bg-[#005f78] hover:bg-[#004d62] text-white font-semibold px-6 py-3.5 rounded-full transition-colors text-sm shadow-sm shadow-[#b8d8ee]"
                 >
                   Get My Best Rate Now
                   <ArrowIcon />
@@ -213,7 +221,7 @@ export default function SharedSections() {
                   <div>
                     <p className="text-xs text-gray-500 leading-none mb-1.5">Rating</p>
                     <div className="flex items-center gap-1.5 mb-1">
-                      <span className="text-[#059669] font-bold text-sm">5.0</span>
+                      <span className="text-[#005f78] font-bold text-sm">5.0</span>
                       <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                     </div>
                     <p className="text-xs text-gray-400">Based on 84 reviews</p>
@@ -231,8 +239,8 @@ export default function SharedSections() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                     </svg>
                   ),
-                  title: 'Beat Rate Guarantee',
-                  desc: "Bring us any finance offer and we'll beat it — or we'll explain exactly why you can't do better.",
+                  title: 'Market Leading Rate',
+                  desc: "We work our full lender panel to secure you a market-leading rate — and if you already have an offer, we'll do everything we can to beat it.",
                 },
                 {
                   icon: (
@@ -253,8 +261,8 @@ export default function SharedSections() {
                   desc: "Our average approval time is 4 hours. Many clients are approved and on the road same day.",
                 },
               ].map(({ icon, title, desc }) => (
-                <div key={title} className="flex items-start gap-4 bg-[#ecfdf5] border border-emerald-100 rounded-2xl p-5 hover:border-emerald-200 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-[#059669] flex items-center justify-center flex-shrink-0 shadow-sm shadow-emerald-200">
+                <div key={title} className="flex items-start gap-4 bg-[#f0fafb] border border-[#d0eef5] rounded-2xl p-5 hover:border-[#b8d8ee] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#005f78] flex items-center justify-center flex-shrink-0 shadow-sm shadow-[#b8d8ee]">
                     {icon}
                   </div>
                   <div>
@@ -269,13 +277,13 @@ export default function SharedSections() {
       </section>
 
       {/* ── PROCESS ── */}
-      <section className="py-20 px-6 md:px-12 bg-[#ecfdf5]">
+      <section className="py-20 px-6 md:px-12 bg-[#f0fafb]">
         <div className="max-w-6xl mx-auto">
           <div className="mb-14">
-            <span className="inline-block bg-[#d1fae5] text-[#065f46] text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
+            <span className="inline-block bg-[#d0eef5] text-[#002d3d] text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
               How It Works
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#059669] tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#005f78] tracking-tight">
               Our Process
             </h2>
           </div>
@@ -305,10 +313,10 @@ export default function SharedSections() {
             ].map((step, index) => (
               <div key={step.num} className="relative">
                 {index < 3 && (
-                  <div className="hidden lg:block absolute top-[18px] left-[calc(50%+18px)] right-0 h-px bg-emerald-200 z-0" />
+                  <div className="hidden lg:block absolute top-[18px] left-[calc(50%+18px)] right-0 h-px bg-[#b8d8ee] z-0" />
                 )}
-                <div className="bg-white border border-emerald-100 rounded-2xl p-6 m-2 relative z-10 shadow-sm">
-                  <div className="w-9 h-9 rounded-full bg-[#059669] flex items-center justify-center mb-5 flex-shrink-0">
+                <div className="bg-white border border-[#d0eef5] rounded-2xl p-6 m-2 relative z-10 shadow-sm">
+                  <div className="w-9 h-9 rounded-full bg-[#005f78] flex items-center justify-center mb-5 flex-shrink-0">
                     <span className="text-white text-xs font-bold">{step.num}</span>
                   </div>
                   <h3 className="text-[#0f172a] font-bold text-lg mb-3">{step.title}</h3>
@@ -327,9 +335,9 @@ export default function SharedSections() {
         <div className="max-w-6xl mx-auto relative">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
             <div>
-              <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#059669]">The Advantage</span>
+              <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">The Advantage</span>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
-                Why We Win<br /><span className="text-[#059669]">Every Time</span>
+                Why We Win<br /><span className="text-[#005f78]">Every Time</span>
               </h2>
             </div>
             <p className="text-gray-500 md:max-w-sm text-base leading-relaxed md:pb-1">
@@ -360,16 +368,16 @@ export default function SharedSections() {
             ].map(({ Icon, num, title, desc }) => (
               <div
                 key={title}
-                className="group relative rounded-3xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02] bg-[#ecfdf5] border border-emerald-100"
+                className="group relative rounded-3xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02] bg-[#f0fafb] border border-[#d0eef5]"
               >
                 <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(5,150,105,0.4), transparent)' }} />
                 <span className="absolute top-5 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: 'rgba(5,150,105,0.07)' }}>{num}</span>
-                <div className="mb-7 w-[60px] h-[60px] rounded-2xl flex items-center justify-center bg-[#d1fae5]">
+                <div className="mb-7 w-[60px] h-[60px] rounded-2xl flex items-center justify-center bg-[#d0eef5]">
                   <Icon />
                 </div>
                 <h3 className="text-[#0f172a] font-bold text-xl mb-3">{title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">{desc}</p>
-                <a href="#form" className="inline-flex items-center gap-1.5 text-[#059669] text-xs font-bold tracking-widest uppercase transition-all hover:gap-3">
+                <a href="#form" className="inline-flex items-center gap-1.5 text-[#005f78] text-xs font-bold tracking-widest uppercase transition-all hover:gap-3">
                   Get started <span>→</span>
                 </a>
               </div>
@@ -382,9 +390,9 @@ export default function SharedSections() {
       <section className="py-16 md:py-24 overflow-hidden bg-[#f8fafc]">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <div className="text-center mb-14">
-            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#059669]">Social Proof</span>
+            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">Social Proof</span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight">
-              Why Aussies <span className="text-[#059669]">Trust Us</span>
+              Why Aussies <span className="text-[#005f78]">Trust Us</span>
             </h2>
           </div>
 
@@ -393,7 +401,7 @@ export default function SharedSections() {
           <div className="flex justify-center mt-14">
             <a
               href="#form"
-              className="inline-flex items-center gap-3 bg-[#059669] hover:bg-[#047857] text-white font-semibold px-7 py-3.5 rounded-full transition-colors text-sm shadow-sm shadow-emerald-200"
+              className="inline-flex items-center gap-3 bg-[#005f78] hover:bg-[#004d62] text-white font-semibold px-7 py-3.5 rounded-full transition-colors text-sm shadow-sm shadow-[#b8d8ee]"
             >
               Get My Best Rate Now
               <ArrowIcon />
@@ -402,85 +410,87 @@ export default function SharedSections() {
         </div>
       </section>
 
-      {/* ── RECENT CLIENT WORDS ── */}
-      <section className="py-16 md:py-24 bg-white overflow-hidden">
-        <div className="px-6 md:px-12 max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#059669] mb-4">Client Stories</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
-              Real clients. Real results.
-            </h2>
-            <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
-              Screenshots straight from their phones — no edits, no filters.
-            </p>
+      {!hideClientSections && <>
+        {/* ── RECENT CLIENT WORDS ── */}
+        <section className="py-16 md:py-24 bg-white overflow-hidden">
+          <div className="px-6 md:px-12 max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#005f78] mb-4">Client Stories</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
+                Real clients. Real results.
+              </h2>
+              <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
+                Screenshots straight from their phones — no edits, no filters.
+              </p>
+            </div>
+            <ClientPhotosCarousel />
           </div>
-          <ClientPhotosCarousel />
-        </div>
-      </section>
+        </section>
 
-      {/* ── HAPPY CLIENTS ── */}
-      <section className="py-16 md:py-24 px-6 md:px-12 bg-[#f8fafc]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#059669]">Happy Clients</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
-              Real business owners.<br />Real vehicles financed.
-            </h2>
-            <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
-              Every approval is someone getting back to work faster. Here are two of our recent clients.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Card 1 — Truck */}
-            <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
-              <Image
-                src="/happy-client-truck.png"
-                alt="Jason — Isuzu truck financed"
-                fill
-                className="object-cover object-[35%_50%] lg:object-center transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
-              <div className="absolute top-5 left-5">
-                <span className="inline-flex items-center gap-1.5 bg-[#059669] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
-                  ✓ Settled
-                </span>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-7">
-                <p className="text-white font-bold text-xl mb-1">Jason M.</p>
-                <p className="text-white/70 text-sm mb-3">Isuzu FVZ Truck · Approved in 3 hours</p>
-                <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Couldn&rsquo;t believe how fast it all happened. Applied in the morning, had the keys by afternoon.&rdquo;</p>
-              </div>
+        {/* ── HAPPY CLIENTS ── */}
+        <section className="py-16 md:py-24 px-6 md:px-12 bg-[#f8fafc]">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">Happy Clients</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
+                Real business owners.<br />Real vehicles financed.
+              </h2>
+              <p className="text-gray-500 text-base mt-4 max-w-md mx-auto">
+                Every approval is someone getting back to work faster. Here are two of our recent clients.
+              </p>
             </div>
 
-            {/* Card 2 — Ute */}
-            <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
-              <Image
-                src="/happy-client-ute.png"
-                alt="Raj — ute financed"
-                fill
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
-              <div className="absolute top-5 left-5">
-                <span className="inline-flex items-center gap-1.5 bg-[#059669] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
-                  ✓ Settled
-                </span>
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Card 1 — Truck */}
+              <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
+                <Image
+                  src="/happy-client-truck.png"
+                  alt="Jason — Isuzu truck financed"
+                  fill
+                  className="object-cover object-[35%_50%] lg:object-center transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
+                <div className="absolute top-5 left-5">
+                  <span className="inline-flex items-center gap-1.5 bg-[#005f78] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                    ✓ Settled
+                  </span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-7">
+                  <p className="text-white font-bold text-xl mb-1">Jason M.</p>
+                  <p className="text-white/70 text-sm mb-3">Isuzu FVZ Truck · Approved in 3 hours</p>
+                  <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Couldn&rsquo;t believe how fast it all happened. Applied in the morning, had the keys by afternoon.&rdquo;</p>
+                </div>
               </div>
-              <div className="absolute bottom-0 left-0 right-0 p-7">
-                <p className="text-white font-bold text-xl mb-1">Raj K.</p>
-                <p className="text-white/70 text-sm mb-3">Holden Colorado Ute · Zero deposit</p>
-                <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Got the ute I needed for work with zero deposit. M&amp;M Finance made the whole thing dead easy.&rdquo;</p>
+
+              {/* Card 2 — Ute */}
+              <div className="relative rounded-3xl overflow-hidden h-[460px] md:h-[520px] group shadow-lg">
+                <Image
+                  src="/happy-client-ute.png"
+                  alt="Raj — ute financed"
+                  fill
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.15) 55%, transparent 100%)' }} />
+                <div className="absolute top-5 left-5">
+                  <span className="inline-flex items-center gap-1.5 bg-[#005f78] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                    ✓ Settled
+                  </span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-7">
+                  <p className="text-white font-bold text-xl mb-1">Raj K.</p>
+                  <p className="text-white/70 text-sm mb-3">Holden Colorado Ute · Zero deposit</p>
+                  <p className="text-white/90 text-sm leading-relaxed italic">&ldquo;Got the ute I needed for work with zero deposit. M&amp;M Finance made the whole thing dead easy.&rdquo;</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>}
 
       {/* ── PRE-CONTACT CTA ── */}
-      <section className="relative py-14 md:py-20 px-6 md:px-12 overflow-hidden" style={{ background: 'linear-gradient(135deg, #047857 0%, #059669 50%, #34d399 100%)' }}>
+      <section className="relative py-14 md:py-20 px-6 md:px-12 overflow-hidden" style={{ background: 'linear-gradient(135deg, #004d62 0%, #005f78 50%, #22d3ee 100%)' }}>
         <div className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full border border-white/10 pointer-events-none" />
         <div className="absolute -right-8 top-8 w-[280px] h-[280px] rounded-full border border-white/10 pointer-events-none" />
         <div className="absolute -left-16 -bottom-16 w-[300px] h-[300px] rounded-full border border-white/10 pointer-events-none" />
@@ -499,11 +509,11 @@ export default function SharedSections() {
             <div className="flex flex-col items-start gap-5">
               <a
                 href="#form"
-                className="inline-flex items-center gap-2 sm:gap-3 bg-white hover:bg-gray-50 text-[#047857] font-bold px-5 py-3.5 sm:px-8 sm:py-4 rounded-full transition-all text-sm sm:text-base whitespace-nowrap shadow-xl shadow-emerald-900/30 hover:shadow-2xl hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 sm:gap-3 bg-white hover:bg-gray-50 text-[#004d62] font-bold px-5 py-3.5 sm:px-8 sm:py-4 rounded-full transition-all text-sm sm:text-base whitespace-nowrap shadow-xl shadow-[#005f78]/20 hover:shadow-2xl hover:scale-[1.02]"
               >
                 Get My Best Rate Now
-                <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 bg-[#059669]/15">
-                  <svg className="w-3.5 h-3.5 text-[#047857]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 bg-[#005f78]/15">
+                  <svg className="w-3.5 h-3.5 text-[#004d62]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                   </svg>
                 </span>
@@ -512,7 +522,7 @@ export default function SharedSections() {
                 <GoogleG />
                 <div>
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[#059669] font-bold text-sm">5.0</span>
+                    <span className="text-[#005f78] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
                   <p className="text-gray-500 text-xs">Based on 84 Google reviews</p>
@@ -579,17 +589,17 @@ export default function SharedSections() {
       <section className="py-16 md:py-24 px-6 md:px-12 bg-[#f8fafc]">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#059669]">FAQ</span>
+            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">FAQ</span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
-              Got questions?<br /><span className="text-[#059669]">We&apos;ve got answers</span>
+              Got questions?<br /><span className="text-[#005f78]">We&apos;ve got answers</span>
             </h2>
           </div>
-          <FAQSection />
+          <FAQSection faqs={faqs} />
         </div>
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ background: '#064e3b' }}>
+      <footer style={{ background: '#002333' }}>
         <div className="h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(5,150,105,0.5), transparent)' }} />
 
         <div className="max-w-6xl mx-auto px-6 md:px-12 pt-12 md:pt-16 pb-10">
@@ -620,7 +630,7 @@ export default function SharedSections() {
               </p>
               <a
                 href="#form"
-                className="inline-flex items-center gap-2.5 bg-[#059669] hover:bg-[#047857] text-white font-semibold px-7 py-3.5 rounded-full transition-colors text-sm"
+                className="inline-flex items-center gap-2.5 bg-[#005f78] hover:bg-[#004d62] text-white font-semibold px-7 py-3.5 rounded-full transition-colors text-sm"
               >
                 Get My Best Rate Now
                 <span className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">

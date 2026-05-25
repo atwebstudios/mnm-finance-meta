@@ -139,7 +139,7 @@ export default function ClientPhotosCarousel() {
             key={i}
             onClick={() => { setIsAnimated(true); setCurrent(START + i) }}
             className={`rounded-full transition-all duration-300 ${
-              i === activeDot ? 'w-6 h-2 bg-[#059669]' : 'w-2 h-2 bg-gray-200 hover:bg-gray-300'
+              i === activeDot ? 'w-6 h-2 bg-[#005f78]' : 'w-2 h-2 bg-gray-200 hover:bg-gray-300'
             }`}
           />
         ))}

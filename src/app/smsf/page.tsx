@@ -1,6 +1,37 @@
 import CheckMyOptionsForm from '../components/CheckMyOptionsForm'
 import SharedSections from '../components/SharedSections'
 
+const smsfFaqs = [
+  {
+    q: 'What types of vehicles can an SMSF finance?',
+    a: 'Your SMSF can finance vehicles used wholly or predominantly for business purposes — including trucks, vans, utes, trailers, and commercial equipment. Passenger vehicles may also qualify where business use can be demonstrated. The asset must be held for income-producing purposes and your fund\'s trust deed must permit such investments.',
+  },
+  {
+    q: 'Can I use the vehicle personally if it is financed through my SMSF?',
+    a: 'Generally no. The ATO\'s sole purpose test requires that SMSF assets are held solely to provide retirement benefits to members. Personal use of a business asset financed through your SMSF can breach this test and result in significant penalties. We work closely with SMSF trustees to ensure the structure is fully compliant before proceeding.',
+  },
+  {
+    q: 'What are the trustee requirements for SMSF vehicle finance?',
+    a: 'The fund must have a properly structured trust deed that permits asset purchases. Trustees must ensure the investment is consistent with the fund\'s investment strategy and satisfies the sole purpose test. We recommend working with your SMSF accountant or financial adviser alongside us to confirm compliance before submitting an application.',
+  },
+  {
+    q: 'How is an SMSF vehicle loan structured?',
+    a: 'SMSF vehicle loans are typically structured as a Limited Recourse Borrowing Arrangement (LRBA). Under an LRBA, the lender\'s recourse is limited to the asset being financed — meaning other SMSF assets are protected in the event of a default. We work with lenders experienced in LRBA structures to ensure your loan is set up correctly.',
+  },
+  {
+    q: 'What documents do I need to apply?',
+    a: 'You will typically need your SMSF trust deed, the fund\'s latest financial statements or tax return, trustee identification documents, and evidence of the fund\'s investment strategy. If purchasing a specific vehicle, a contract of sale may also be required. We will guide you through the exact requirements based on your fund\'s situation.',
+  },
+  {
+    q: 'Can my SMSF refinance an existing vehicle loan?',
+    a: 'Yes. If you have an existing LRBA in place with unfavourable terms, refinancing through a new lender may reduce your repayments and improve the fund\'s cash flow. We will assess whether a better rate is available across our lender panel and manage the process from application through to settlement.',
+  },
+  {
+    q: 'How long does SMSF vehicle finance take to approve?',
+    a: 'SMSF loans require additional documentation compared to standard business finance, so the process takes slightly longer. In most cases we can have a pre-approval within 24–48 hours, with formal approval and settlement within 3–5 business days depending on the complexity of your fund\'s structure.',
+  },
+]
+
 function GoogleG() {
   return (
     <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -37,14 +68,14 @@ export default function SMSFPage() {
         <div
           className="pointer-events-none absolute -top-32 -right-32 w-[700px] h-[700px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #059669 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #005f78 0%, transparent 65%)',
             opacity: 0.06,
           }}
         />
         <div
           className="pointer-events-none absolute bottom-0 -left-32 w-[600px] h-[600px]"
           style={{
-            background: 'radial-gradient(ellipse at center, #34d399 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at center, #22d3ee 0%, transparent 65%)',
             opacity: 0.05,
           }}
         />
@@ -53,7 +84,7 @@ export default function SMSFPage() {
           {/* Left — prose */}
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="text-sm font-semibold bg-[#d1fae5] text-[#065f46] rounded-full px-4 py-2">
+              <span className="text-sm font-semibold bg-[#d0eef5] text-[#002d3d] rounded-full px-4 py-2">
                 SMSF Vehicle Finance
               </span>
               <span className="text-sm font-medium text-gray-400 border border-gray-200 rounded-full px-4 py-2">
@@ -74,7 +105,7 @@ export default function SMSFPage() {
                 {['✓ Specialist SMSF lenders', '✓ Same-day pre-approval', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
                     key={chip}
-                    className="text-sm text-[#059669] border border-[#059669]/40 rounded-full px-4 py-2 font-medium w-fit"
+                    className="text-sm text-[#005f78] border border-[#005f78]/40 rounded-full px-4 py-2 font-medium w-fit"
                   >
                     {chip}
                   </span>
@@ -85,7 +116,7 @@ export default function SMSFPage() {
                 <div>
                   <p className="text-xs text-gray-500 leading-none mb-1.5">Rating</p>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="text-[#059669] font-bold text-sm">5.0</span>
+                    <span className="text-[#005f78] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
                   <p className="text-xs text-gray-400">Based on 84 reviews</p>
@@ -101,7 +132,7 @@ export default function SMSFPage() {
         </div>
       </section>
 
-      <SharedSections />
+      <SharedSections hideClientSections faqs={smsfFaqs} />
     </div>
   )
 }
