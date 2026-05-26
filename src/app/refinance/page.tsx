@@ -156,7 +156,7 @@ export default function RefinancePage() {
         </div>
       </section>
 
-      <SharedSections hideClientSections faqs={refinanceFaqs} />
+      <SharedSections hideClientSections faqs={refinanceFaqs} tickerItems={['Multiple Lenders To Choose From', 'Home Loan Refinancing', 'Lower Your Mortgage Rate']} />
     </div>
   )
 }

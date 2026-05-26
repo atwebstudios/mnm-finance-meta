@@ -156,7 +156,7 @@ export default function SMSFPage() {
         </div>
       </section>
 
-      <SharedSections hideClientSections faqs={smsfFaqs} />
+      <SharedSections hideClientSections faqs={smsfFaqs} tickerItems={['SMSF Property Finance', 'Residential & Commercial', 'Specialist SMSF Lenders']} />
     </div>
   )
 }
