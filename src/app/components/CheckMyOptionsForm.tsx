@@ -18,7 +18,48 @@ function fieldClass(error: string) {
   }`
 }
 
-export default function CheckMyOptionsForm() {
+type DropdownOption = { value: string; label: string }
+
+type FormProps = {
+  financeForLabel?: string
+  financeForOptions?: DropdownOption[]
+  financeAmountLabel?: string
+  financeAmountOptions?: DropdownOption[]
+  thirdFieldLabel?: string
+  thirdFieldOptions?: DropdownOption[]
+}
+
+const defaultFinanceForOptions: DropdownOption[] = [
+  { value: 'car', label: 'Car' },
+  { value: 'suv', label: 'SUV / 4WD' },
+  { value: 'ute', label: 'Ute / Van' },
+  { value: 'truck', label: 'Truck' },
+  { value: 'trailer', label: 'Trailer' },
+  { value: 'equipment', label: 'Equipment' },
+]
+
+const defaultAmountOptions: DropdownOption[] = [
+  { value: 'u50k', label: 'Under $50,000' },
+  { value: '50-100k', label: '$50,000 – $100,000' },
+  { value: '100-200k', label: '$100,000 – $200,000' },
+  { value: '200k+', label: '$200,000+' },
+]
+
+const defaultThirdOptions: DropdownOption[] = [
+  { value: 'lt6m', label: 'Less than 6 months' },
+  { value: '6m-1y', label: '6 months – 1 year' },
+  { value: '1-2y', label: '1 – 2 years' },
+  { value: '2y+', label: '2+ years' },
+]
+
+export default function CheckMyOptionsForm({
+  financeForLabel = 'What do you need finance for?',
+  financeForOptions = defaultFinanceForOptions,
+  financeAmountLabel = 'How much do you need finance for?',
+  financeAmountOptions = defaultAmountOptions,
+  thirdFieldLabel = 'How long has your ABN been active?',
+  thirdFieldOptions = defaultThirdOptions,
+}: FormProps = {}) {
   const [step, setStep] = useState(1)
   const [toast, setToast] = useState(false)
 
@@ -122,7 +163,7 @@ export default function CheckMyOptionsForm() {
             <div className="space-y-5">
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-2">
-                  What do you need finance for? <span className="text-red-500">*</span>
+                  {financeForLabel} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
@@ -131,12 +172,9 @@ export default function CheckMyOptionsForm() {
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
-                    <option value="car">Car</option>
-                    <option value="suv">SUV / 4WD</option>
-                    <option value="ute">Ute / Van</option>
-                    <option value="truck">Truck</option>
-                    <option value="trailer">Trailer</option>
-                    <option value="equipment">Equipment</option>
+                    {financeForOptions.map(opt => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                   <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                     <ChevronDown />
@@ -146,7 +184,7 @@ export default function CheckMyOptionsForm() {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-2">
-                  How much do you need finance for? <span className="text-red-500">*</span>
+                  {financeAmountLabel} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
@@ -155,10 +193,9 @@ export default function CheckMyOptionsForm() {
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
-                    <option value="u50k">Under $50,000</option>
-                    <option value="50-100k">$50,000 – $100,000</option>
-                    <option value="100-200k">$100,000 – $200,000</option>
-                    <option value="200k+">$200,000+</option>
+                    {financeAmountOptions.map(opt => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                   <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                     <ChevronDown />
@@ -168,7 +205,7 @@ export default function CheckMyOptionsForm() {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-2">
-                  How long has your ABN been active? <span className="text-red-500">*</span>
+                  {thirdFieldLabel} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
@@ -177,10 +214,9 @@ export default function CheckMyOptionsForm() {
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 focus:outline-none focus:border-[#005f78] focus:ring-2 focus:ring-[#d0eef5] cursor-pointer pr-10 transition-shadow"
                   >
                     <option value="">Select</option>
-                    <option value="lt6m">Less than 6 months</option>
-                    <option value="6m-1y">6 months – 1 year</option>
-                    <option value="1-2y">1 – 2 years</option>
-                    <option value="2y+">2+ years</option>
+                    {thirdFieldOptions.map(opt => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                   <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                     <ChevronDown />

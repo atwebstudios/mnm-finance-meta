@@ -3,32 +3,32 @@ import SharedSections from '../components/SharedSections'
 
 const refinanceFaqs = [
   {
-    q: 'When should I consider refinancing my car or truck loan?',
-    a: 'Refinancing makes sense when interest rates have dropped since you took out your original loan, your credit profile has improved, or you were locked into dealer-arranged finance at a higher rate. Even a small rate reduction on a large commercial vehicle loan can save thousands over the term. We run the numbers and tell you exactly whether it\'s worth it before you commit to anything.',
+    q: 'When should I consider refinancing my home loan?',
+    a: 'Refinancing your mortgage is worth exploring when interest rates have dropped since your original loan settled, when your fixed-rate period is about to expire, or when your financial circumstances have improved enough to qualify for a sharper rate. Even shifting from a variable rate to a lower fixed rate — or vice versa — can meaningfully reduce your repayments. We analyse your full position and tell you exactly whether switching makes financial sense before you commit.',
   },
   {
-    q: 'Will refinancing affect my credit score?',
-    a: 'Our initial assessment involves no hard credit enquiry — so checking your options with us is completely risk-free. A hard enquiry only occurs once you proceed with a formal application, at which point the benefit of a lower rate far outweighs any temporary impact on your score.',
+    q: 'Will refinancing my mortgage affect my credit score?',
+    a: 'Our initial assessment involves no hard credit enquiry, so checking your options with us is completely risk-free. A formal credit check only occurs once you decide to proceed with a full application, and at that point the benefit of a lower interest rate far outweighs any minor, temporary impact on your score.',
   },
   {
-    q: 'How much can I actually save by refinancing?',
-    a: 'Savings depend on your current rate, remaining balance, and loan term. On an $80,000 truck loan, a 1.5% rate reduction can save over $6,000 in interest across a 5-year term. We\'ll give you a clear side-by-side comparison of your current deal versus what we can find before you make any decision.',
+    q: 'How much can I actually save by refinancing my home loan?',
+    a: 'Savings depend on your current rate, remaining loan balance, and term. On a $500,000 mortgage, a 0.5% rate reduction can save over $50,000 in total interest across a 25-year term — that is real money back in your pocket every month. We provide a clear side-by-side comparison of your current deal versus what we can find across our lender panel before you make any decision.',
   },
   {
-    q: 'Are there exit fees on my current loan?',
-    a: 'It depends on your existing lender and loan product. Some loans carry break costs or early termination fees, particularly fixed-rate products. We\'ll help you factor these into the calculation so you can see the true net saving before deciding to proceed.',
+    q: 'Are there break costs or exit fees on my current mortgage?',
+    a: 'It depends on your existing loan product and lender. Fixed-rate home loans often carry discharge or break fees, particularly if you exit mid-term. Variable-rate loans typically have lower or no exit costs. We factor all potential fees into the calculation so you can see the true net saving — ensuring refinancing only goes ahead when you come out ahead.',
   },
   {
-    q: 'Can I refinance a loan that was arranged through a dealership?',
-    a: 'Yes — and this is one of the most common reasons clients come to us. Dealer finance is often arranged at a higher rate because dealers receive commissions from specific lenders. Refinancing through us means your file goes to multiple lenders competing on merit, not commission.',
+    q: 'Can I refinance a home loan that was set up through my bank?',
+    a: 'Absolutely — and this is one of the most common reasons homeowners come to us. Banks offer their own products, which may not be the most competitive on the market. By refinancing through a broker, your application is assessed across multiple lenders who compete for your business on merit, not loyalty. Many of our clients save thousands simply by moving away from their original bank.',
   },
   {
-    q: 'Can I refinance if I have missed payments or bad credit?',
-    a: 'It depends on your situation. If you have recently missed payments, some lenders may decline, but we work with multiple lenders including specialists in impaired credit. In many cases we can still find a workable solution. Talk to us and we will assess your full financial position honestly.',
+    q: 'Can I refinance if I have missed payments or a less-than-perfect credit history?',
+    a: 'It depends on your individual circumstances. Some mainstream lenders may decline, but we work with a broad panel that includes specialist lenders experienced in non-conforming or impaired credit home loans. In many cases we can still secure a competitive refinance outcome. Speak with us and we will provide an honest assessment of your full financial position.',
   },
   {
-    q: 'How long does the refinancing process take?',
-    a: 'Once we have your details and current loan information, we can typically have an approval within 4 hours. Settlement — where your old loan is paid out and the new one established — usually takes 24–48 hours from approval, depending on the lender.',
+    q: 'How long does the home loan refinancing process take?',
+    a: 'Once we have your details and current loan information, we can typically present options within 24–48 hours. From formal application to settlement — where your old mortgage is paid out and the new loan is established — the process generally takes 2 to 4 weeks, depending on the lender and the complexity of your property and financial situation.',
   },
 ]
 
@@ -52,8 +52,8 @@ function StarIcon() {
 }
 
 export const metadata = {
-  title: 'Re-Finance | M&M Finance — Lower Your Rate Today',
-  description: 'Already locked into a loan? We shop your deal across multiple lenders and find you a better rate — without touching your credit score.',
+  title: 'Home Loan Refinancing | M&M Finance — Lower Your Mortgage Rate',
+  description: 'Already paying too much on your home loan? We shop your mortgage across multiple lenders and find you a better rate — without touching your credit score.',
 }
 
 export default function RefinancePage() {
@@ -85,24 +85,24 @@ export default function RefinancePage() {
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
               <span className="text-sm font-semibold bg-[#d0eef5] text-[#002d3d] rounded-full px-4 py-2">
-                Rates From 5.89%
+                Home Loan Rates From 5.89%
               </span>
               <span className="text-sm font-medium text-gray-400 border border-gray-200 rounded-full px-4 py-2">
-                Re-Finance Specialist
+                Home Loan Refinancing
               </span>
             </div>
 
             <h1 className="text-[2.15rem] lg:text-[3rem] font-bold text-[#0f172a] leading-[1.12] tracking-tight mb-6 max-w-xl">
-              Refinance Your Car or Truck Loan. Lower Your Rate Today.
+              Refinance Your Home Loan. Start Saving Today.
             </h1>
 
             <p className="text-gray-600 text-lg mb-8 max-w-md leading-relaxed">
-              Already locked into a loan? We&apos;ll shop your current deal across multiple lenders and find you a better rate — without touching your credit score.
+              Paying too much on your mortgage? We&apos;ll compare your current deal across multiple lenders and secure you a sharper rate — without any risk to your credit score.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 mb-10">
               <div className="flex flex-col gap-2.5">
-                {['✓ Lower your monthly repayments', '✓ Market Leading Rate', '✓ 100% Credit Score Safe'].map(chip => (
+                {['✓ Lower your mortgage repayments', '✓ Competitive Home Loan Rates', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
                     key={chip}
                     className="text-sm text-[#005f78] border border-[#005f78]/40 rounded-full px-4 py-2 font-medium w-fit"
@@ -127,7 +127,31 @@ export default function RefinancePage() {
 
           {/* Right — form card */}
           <div className="w-full">
-            <CheckMyOptionsForm />
+            <CheckMyOptionsForm
+              financeForLabel="What type of home loan are you refinancing?"
+              financeForOptions={[
+                { value: 'owner-occupied', label: 'Owner-Occupied' },
+                { value: 'investment', label: 'Investment Property' },
+                { value: 'first-home', label: 'First Home Buyer' },
+                { value: 'downsizer', label: 'Downsizer' },
+              ]}
+              financeAmountLabel="What is your current loan balance?"
+              financeAmountOptions={[
+                { value: 'u200k', label: 'Under $200,000' },
+                { value: '200-500k', label: '$200,000 – $500,000' },
+                { value: '500k-1m', label: '$500,000 – $1,000,000' },
+                { value: '1m-2m', label: '$1,000,000 – $2,000,000' },
+                { value: '2m+', label: '$2,000,000+' },
+              ]}
+              thirdFieldLabel="What is your current loan situation?"
+              thirdFieldOptions={[
+                { value: 'variable', label: 'Variable rate — want a better deal' },
+                { value: 'fixed-expiring', label: 'Fixed rate — expiring soon' },
+                { value: 'consolidate', label: 'Looking to consolidate debt' },
+                { value: 'equity', label: 'Want to access equity' },
+                { value: 'other', label: 'Other / not sure' },
+              ]}
+            />
           </div>
         </div>
       </section>
