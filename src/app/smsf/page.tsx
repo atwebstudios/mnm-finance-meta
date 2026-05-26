@@ -3,32 +3,32 @@ import SharedSections from '../components/SharedSections'
 
 const smsfFaqs = [
   {
-    q: 'What types of vehicles can an SMSF finance?',
-    a: 'Your SMSF can finance vehicles used wholly or predominantly for business purposes — including trucks, vans, utes, trailers, and commercial equipment. Passenger vehicles may also qualify where business use can be demonstrated. The asset must be held for income-producing purposes and your fund\'s trust deed must permit such investments.',
+    q: 'What types of property can an SMSF purchase?',
+    a: 'Your SMSF can purchase residential investment properties, commercial premises, industrial warehouses, retail shopfronts, and even vacant land intended for development. The key requirement is that the property must be held as a genuine investment to provide retirement benefits for fund members — it cannot be acquired for personal use or from a related party (with limited exceptions for business real property).',
   },
   {
-    q: 'Can I use the vehicle personally if it is financed through my SMSF?',
-    a: 'Generally no. The ATO\'s sole purpose test requires that SMSF assets are held solely to provide retirement benefits to members. Personal use of a business asset financed through your SMSF can breach this test and result in significant penalties. We work closely with SMSF trustees to ensure the structure is fully compliant before proceeding.',
+    q: 'Can I live in a property purchased through my SMSF?',
+    a: 'No. The ATO\'s sole purpose test strictly requires that all SMSF assets are held solely to provide retirement benefits to members. You, your family members, or any related parties cannot live in, holiday in, or otherwise personally use a residential property owned by your fund. Breaching this rule can result in significant penalties and potential disqualification of the fund. Commercial property leased to a member\'s business is the notable exception.',
   },
   {
-    q: 'What are the trustee requirements for SMSF vehicle finance?',
-    a: 'The fund must have a properly structured trust deed that permits asset purchases. Trustees must ensure the investment is consistent with the fund\'s investment strategy and satisfies the sole purpose test. We recommend working with your SMSF accountant or financial adviser alongside us to confirm compliance before submitting an application.',
+    q: 'What are the trustee requirements for SMSF property finance?',
+    a: 'The fund must have a properly structured trust deed that permits property investment and borrowing. Trustees must ensure the purchase aligns with the fund\'s documented investment strategy, satisfies the sole purpose test, and the fund has adequate liquidity to service the loan and cover ongoing costs such as rates, insurance, and maintenance. We recommend working with your SMSF accountant or financial adviser alongside us to confirm full compliance before submitting an application.',
   },
   {
-    q: 'How is an SMSF vehicle loan structured?',
-    a: 'SMSF vehicle loans are typically structured as a Limited Recourse Borrowing Arrangement (LRBA). Under an LRBA, the lender\'s recourse is limited to the asset being financed — meaning other SMSF assets are protected in the event of a default. We work with lenders experienced in LRBA structures to ensure your loan is set up correctly.',
+    q: 'How is an SMSF property loan structured?',
+    a: 'SMSF property loans are structured as a Limited Recourse Borrowing Arrangement (LRBA). The property is held in a separate bare trust until the loan is fully repaid, at which point it transfers into the SMSF. Under an LRBA, the lender\'s recourse is limited to the property being financed — protecting other assets held within the fund. We work with lenders experienced in LRBA property structures to ensure your loan is set up correctly from day one.',
   },
   {
-    q: 'What documents do I need to apply?',
-    a: 'You will typically need your SMSF trust deed, the fund\'s latest financial statements or tax return, trustee identification documents, and evidence of the fund\'s investment strategy. If purchasing a specific vehicle, a contract of sale may also be required. We will guide you through the exact requirements based on your fund\'s situation.',
+    q: 'What documents do I need to apply for SMSF property finance?',
+    a: 'You will typically need your SMSF trust deed, the fund\'s latest financial statements and tax return, member identification documents, the fund\'s documented investment strategy, and evidence of sufficient fund balance or cash flow to service the loan. If purchasing a specific property, a signed contract of sale will also be required. We guide you through the exact requirements based on your fund\'s structure and the lender\'s criteria.',
   },
   {
-    q: 'Can my SMSF refinance an existing vehicle loan?',
-    a: 'Yes. If you have an existing LRBA in place with unfavourable terms, refinancing through a new lender may reduce your repayments and improve the fund\'s cash flow. We will assess whether a better rate is available across our lender panel and manage the process from application through to settlement.',
+    q: 'Can my SMSF refinance an existing property loan?',
+    a: 'Yes. If your SMSF holds an existing LRBA with unfavourable interest rates or restrictive terms, refinancing through a new lender can reduce your repayments and improve the fund\'s overall cash position. We assess whether a better rate is available across our lender panel and manage the entire process from application through to settlement — ensuring the new arrangement remains fully compliant.',
   },
   {
-    q: 'How long does SMSF vehicle finance take to approve?',
-    a: 'SMSF loans require additional documentation compared to standard business finance, so the process takes slightly longer. In most cases we can have a pre-approval within 24–48 hours, with formal approval and settlement within 3–5 business days depending on the complexity of your fund\'s structure.',
+    q: 'How long does SMSF property finance take to approve?',
+    a: 'SMSF property loans involve additional compliance and documentation compared to standard residential lending, so the process takes slightly longer. In most cases we can have a pre-approval within 48–72 hours, with formal approval and settlement within 4 to 6 weeks depending on the complexity of your fund\'s structure, the property type, and the lender\'s requirements.',
   },
 ]
 
@@ -52,8 +52,8 @@ function StarIcon() {
 }
 
 export const metadata = {
-  title: 'SMSF Finance | M&M Finance — Invest Through Your Super Fund',
-  description: 'Use your self-managed super fund to purchase business-use vehicles. Specialist SMSF lenders, same-day pre-approval, 100% credit score safe.',
+  title: 'SMSF Property Finance | M&M Finance — Invest In Property Through Your Super',
+  description: 'Use your self-managed super fund to invest in residential or commercial property. Specialist SMSF property lenders, fast pre-approval, 100% credit score safe.',
 }
 
 export default function SMSFPage() {
@@ -85,24 +85,24 @@ export default function SMSFPage() {
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
               <span className="text-sm font-semibold bg-[#d0eef5] text-[#002d3d] rounded-full px-4 py-2">
-                SMSF Vehicle Finance
+                SMSF Property Finance
               </span>
               <span className="text-sm font-medium text-gray-400 border border-gray-200 rounded-full px-4 py-2">
-                Super Fund Specialists
+                SMSF Lending Specialists
               </span>
             </div>
 
             <h1 className="text-[2.15rem] lg:text-[3rem] font-bold text-[#0f172a] leading-[1.12] tracking-tight mb-6 max-w-xl">
-              Finance Your Vehicle Through Your SMSF. Invest Smarter.
+              Purchase Property Through Your SMSF. Build Wealth Smarter.
             </h1>
 
             <p className="text-gray-600 text-lg mb-8 max-w-md leading-relaxed">
-              Use your self-managed super fund to purchase business-use vehicles. We specialise in SMSF lending and work with lenders who understand the structure.
+              Leverage your self-managed super fund to invest in residential or commercial property. We specialise in SMSF property lending and work with lenders who understand the structure inside out.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 mb-10">
               <div className="flex flex-col gap-2.5">
-                {['✓ Specialist SMSF lenders', '✓ Same-day pre-approval', '✓ 100% Credit Score Safe'].map(chip => (
+                {['✓ Residential & commercial property', '✓ Specialist SMSF lenders', '✓ 100% Credit Score Safe'].map(chip => (
                   <span
                     key={chip}
                     className="text-sm text-[#005f78] border border-[#005f78]/40 rounded-full px-4 py-2 font-medium w-fit"
@@ -127,7 +127,31 @@ export default function SMSFPage() {
 
           {/* Right — form card */}
           <div className="w-full">
-            <CheckMyOptionsForm />
+            <CheckMyOptionsForm
+              financeForLabel="What type of property is your SMSF purchasing?"
+              financeForOptions={[
+                { value: 'residential', label: 'Residential Investment' },
+                { value: 'commercial', label: 'Commercial Property' },
+                { value: 'industrial', label: 'Industrial / Warehouse' },
+                { value: 'retail', label: 'Retail Premises' },
+                { value: 'land', label: 'Vacant Land' },
+              ]}
+              financeAmountLabel="What is the estimated purchase price?"
+              financeAmountOptions={[
+                { value: 'u300k', label: 'Under $300,000' },
+                { value: '300-500k', label: '$300,000 – $500,000' },
+                { value: '500k-1m', label: '$500,000 – $1,000,000' },
+                { value: '1m-2m', label: '$1,000,000 – $2,000,000' },
+                { value: '2m+', label: '$2,000,000+' },
+              ]}
+              thirdFieldLabel="What is your SMSF fund status?"
+              thirdFieldOptions={[
+                { value: 'established', label: 'Established fund with balance' },
+                { value: 'setting-up', label: 'Setting up a new SMSF' },
+                { value: 'existing-lrba', label: 'Refinancing an existing LRBA' },
+                { value: 'not-sure', label: 'Not sure — need guidance' },
+              ]}
+            />
           </div>
         </div>
       </section>
