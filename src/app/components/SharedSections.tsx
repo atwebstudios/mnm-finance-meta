@@ -85,13 +85,19 @@ function DonutIcon() {
 
 type FAQ = { q: string; a: string }
 
+const defaultTickerItems = ['Multiple Lenders To Choose From', 'Cars & Trucks']
+
 export default function SharedSections({
   hideClientSections,
   faqs,
+  tickerItems = defaultTickerItems,
 }: {
   hideClientSections?: boolean
   faqs?: FAQ[]
+  tickerItems?: string[]
 } = {}) {
+  const tickerText = tickerItems.map(item => `${item} \u00a0 ✦`).join(' \u00a0 ')
+
   return (
     <>
       {/* ── TICKER ── */}
@@ -101,7 +107,7 @@ export default function SharedSections({
           style={{ animation: 'scroll-badges 40s linear infinite', width: 'max-content' }}
         >
           {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i}>Multiple Lenders To Choose From &nbsp; ✦ &nbsp; Cars &amp; Trucks &nbsp; ✦</span>
+            <span key={i} dangerouslySetInnerHTML={{ __html: tickerText }} />
           ))}
         </div>
       </div>
