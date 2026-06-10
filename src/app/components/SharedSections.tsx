@@ -84,6 +84,102 @@ function DonutIcon() {
 }
 
 type FAQ = { q: string; a: string }
+type CtaStat = { icon: React.ReactNode; stat: string; title: string; sub: string }
+type HeroStat = { value: string; label: string }
+type FeatureCard = { icon: React.ReactNode; title: string; desc: string }
+
+const defaultWhyFeatures: FeatureCard[] = [
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+      </svg>
+    ),
+    title: 'Market Leading Rate',
+    desc: "We work our full lender panel to secure you a market-leading rate — and if you already have an offer, we'll do everything we can to beat it.",
+  },
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    ),
+    title: '100% Credit Score Safe',
+    desc: "We check all your options without ever touching your credit score. Zero risk to find out where you stand.",
+  },
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+    title: 'Same Day Approval',
+    desc: "Our average approval time is 4 hours. Many clients are approved and on the road same day.",
+  },
+]
+
+const defaultHeroStats: HeroStat[] = [
+  { value: 'Multiple', label: 'Lenders on our panel' },
+  { value: '14 + Days', label: 'Average time to settle' },
+  { value: '5.0 ★', label: 'Google rating · 84 reviews' },
+  { value: '4 Hours', label: 'Average approval' },
+]
+
+const defaultProcessSteps = [
+  {
+    num: '01',
+    title: 'Discover',
+    desc: 'We analyse your complete financial position. We look beyond the asset to understand how new debt impacts your liquidity and future borrowing power.',
+  },
+  {
+    num: '02',
+    title: 'Structure',
+    desc: 'We engineer the deal. We map out the exact loan term, structure, and balloon payment required to keep your weekly repayments as low as possible.',
+  },
+  {
+    num: '03',
+    title: 'Compete',
+    desc: 'We take your file to our panel of multiple commercial lenders. We make the market fight for your business to secure the sharpest possible rate and conditions.',
+  },
+  {
+    num: '04',
+    title: 'Settle',
+    desc: 'We handle the red tape and push the paperwork across the line. The funds land in the account so you can pick up the keys and get back to work.',
+  },
+]
+
+const defaultCtaStats: CtaStat[] = [
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+    stat: '4 Hours',
+    title: 'Average approval',
+    sub: 'From application to approved — same day in most cases',
+  },
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    ),
+    stat: 'Multiple',
+    title: 'Lenders',
+    sub: 'All competing to give you the sharpest possible rate',
+  },
+  {
+    icon: (
+      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    ),
+    stat: '$0',
+    title: 'Hidden fees, ever',
+    sub: '100% credit score safe — no hard enquiry to check your options',
+  },
+]
 
 const defaultTickerItems = ['Multiple Lenders To Choose From', 'Cars & Trucks']
 
@@ -91,10 +187,36 @@ export default function SharedSections({
   hideClientSections,
   faqs,
   tickerItems = defaultTickerItems,
+  processTitle = "Our Fast, Transparent Process",
+  processSubtitle = "HOW IT WORKS",
+  processSteps = defaultProcessSteps,
+  ctaSubtitle = "BEFORE YOU DECIDE",
+  ctaHeading = <>We Send One Application.<br />Multiple Lenders Fight For Your Rate.</>,
+  ctaDescription = "The sharper your rate, the faster your vehicle starts paying for itself, that's what we guarantee every time.",
+  ctaStats = defaultCtaStats,
+  hideComparison,
+  heroStats = defaultHeroStats,
+  whyTitle = <>Fast. Flexible.<br />Built for business owners.</>,
+  whyDesc = "We don't just find you a loan — we engineer the right structure so your repayments stay low, your credit stays clean, and your cash flow stays intact.",
+  whyFeatures = defaultWhyFeatures,
+  hideAdvantage,
 }: {
   hideClientSections?: boolean
   faqs?: FAQ[]
   tickerItems?: string[]
+  processTitle?: React.ReactNode
+  processSubtitle?: string
+  processSteps?: { num: string; title: string; desc: string }[]
+  ctaSubtitle?: string
+  ctaHeading?: React.ReactNode
+  ctaDescription?: string
+  ctaStats?: CtaStat[]
+  hideComparison?: boolean
+  heroStats?: HeroStat[]
+  whyTitle?: React.ReactNode
+  whyDesc?: string
+  whyFeatures?: FeatureCard[]
+  hideAdvantage?: boolean
 } = {}) {
   const tickerText = tickerItems.map(item => `${item} \u00a0 ✦`).join(' \u00a0 ')
 
@@ -116,12 +238,7 @@ export default function SharedSections({
       <section className="bg-white py-14 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { value: 'Multiple', label: 'Lenders on our panel' },
-              { value: '4 hrs', label: 'Average approval time' },
-              { value: '5.0 ★', label: 'Google rating · 84 reviews' },
-              { value: '$0', label: 'Hidden fees, ever' },
-            ].map(stat => (
+            {heroStats.map(stat => (
               <div key={stat.value}>
                 <p className="text-4xl md:text-5xl font-bold text-[#0f172a] leading-none">{stat.value}</p>
                 <p className="text-gray-500 text-sm mt-2">{stat.label}</p>
@@ -132,74 +249,69 @@ export default function SharedSections({
       </section>
 
       {/* ── HOW WE BEAT THE BANKS ── */}
-      <section className="bg-[#f8fafc] py-20 px-6 md:px-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] tracking-tight">
-              We Send One Application. Multiple Lenders Fight For Your Rate.
-            </h2>
-          </div>
-          <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-12">
-            The <strong>sharper</strong> your rate, the <strong>faster</strong> your vehicle starts paying
-            for itself, that&apos;s what we <strong>guarantee every time.</strong>
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-6 mt-12">
-            {/* The Banks */}
-            <div className="bg-white border border-red-100 rounded-3xl p-8 shadow-sm">
-              <h3 className="text-xl font-bold text-gray-900 mb-7">The Banks</h3>
-              <ul className="space-y-4 mb-8">
-                {[
-                  'Endless paperwork',
-                  'Stuck waiting around',
-                  'Only one option to offer',
-                  'No rate beat',
-                  'Approval timeline: 1-3 weeks',
-                ].map(item => (
-                  <li key={item} className="text-gray-600 text-sm flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 text-red-400 text-xs font-bold">✗</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-6 border-t border-gray-100">
-                <p className="text-3xl font-bold text-gray-800 tracking-tight">14 + Days</p>
-                <p className="text-gray-500 text-sm mt-1">Average time to settle</p>
-              </div>
+      {!hideComparison && (
+        <section className="bg-[#f8fafc] py-20 px-6 md:px-12">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-2xl mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] tracking-tight">
+                We Send One Application. Multiple Lenders Fight For Your Rate.
+              </h2>
             </div>
-
-            {/* MnM Finance */}
-            <div className="bg-[#005f78] rounded-3xl p-8 shadow-lg shadow-[#b8d8ee]">
-              <h3 className="text-xl font-bold text-white mb-7">M&amp;M Finance</h3>
-              <ul className="space-y-4 mb-8">
-                {[
-                  'Callback in 5 minutes',
-                  'Best rate offers from multiple lenders',
-                  'Credit score protected',
-                  '$0 hidden fees, ever',
-                  'Average approval: 4 hours',
-                ].map(item => (
-                  <li key={item} className="text-white text-sm flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 text-white text-xs font-bold">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-6 border-t border-white/20">
-                <p className="text-3xl font-bold text-white tracking-tight">4 Hours</p>
-                <p className="text-white/75 text-sm mt-1">Average time to settle</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 text-center">
-            <p className="text-2xl font-bold text-[#0f172a] inline-block relative">
-              4 hours average approval
-              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#005f78] rounded-full" />
+            <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-12">
+              The <strong>sharper</strong> your rate, the <strong>faster</strong> your vehicle starts paying
+              for itself, that&apos;s what we <strong>guarantee every time.</strong>
             </p>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-12">
+              {/* The Banks */}
+              <div className="bg-white border border-red-100 rounded-3xl p-8 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-7">The Banks</h3>
+                <ul className="space-y-4 mb-8">
+                  {[
+                    'Endless paperwork',
+                    'Stuck waiting around',
+                    'Only one option to offer',
+                    'No rate beat',
+                    'Approval timeline: 1-3 weeks',
+                  ].map(item => (
+                    <li key={item} className="text-gray-600 text-sm flex items-center gap-3">
+                      <span className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 text-red-400 text-xs font-bold">✗</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-6 border-t border-gray-100">
+                  <p className="text-3xl font-bold text-gray-800 tracking-tight">14 + Days</p>
+                  <p className="text-gray-500 text-sm mt-1">Average time to settle</p>
+                </div>
+              </div>
+
+              {/* MnM Finance */}
+              <div className="bg-[#005f78] rounded-3xl p-8 shadow-lg shadow-[#b8d8ee]">
+                <h3 className="text-xl font-bold text-white mb-7">M&amp;M Finance</h3>
+                <ul className="space-y-4 mb-8">
+                  {[
+                    'Callback in 5 minutes',
+                    'Best rate offers from multiple lenders',
+                    'Credit score protected',
+                    '$0 hidden fees, ever',
+                    'Average approval: 4 hours',
+                  ].map(item => (
+                    <li key={item} className="text-white text-sm flex items-center gap-3">
+                      <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 text-white text-xs font-bold">✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-6 border-t border-[#004d62]">
+                  <p className="text-3xl font-bold text-white tracking-tight">4 Hours</p>
+                  <p className="text-white/70 text-sm mt-1">Average time to settle</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── BROKER + FEATURES ── */}
       <section className="bg-white py-20 px-6 md:px-12">
@@ -209,10 +321,10 @@ export default function SharedSections({
             <div className="md:col-span-3">
               <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#005f78] mb-5">Why M&amp;M Finance</span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight mb-6">
-                Fast. Flexible.<br />Built for business owners.
+                {whyTitle}
               </h2>
               <p className="text-gray-500 text-base leading-relaxed mb-10 max-w-md">
-                We don&apos;t just find you a loan — we engineer the right structure so your repayments stay low, your credit stays clean, and your cash flow stays intact.
+                {whyDesc}
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <a
@@ -238,36 +350,8 @@ export default function SharedSections({
 
             {/* Right — feature cards */}
             <div className="md:col-span-2 flex flex-col gap-4">
-              {[
-                {
-                  icon: (
-                    <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                    </svg>
-                  ),
-                  title: 'Market Leading Rate',
-                  desc: "We work our full lender panel to secure you a market-leading rate — and if you already have an offer, we'll do everything we can to beat it.",
-                },
-                {
-                  icon: (
-                    <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  ),
-                  title: '100% Credit Score Safe',
-                  desc: "We check all your options without ever touching your credit score. Zero risk to find out where you stand.",
-                },
-                {
-                  icon: (
-                    <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  ),
-                  title: 'Same Day Approval',
-                  desc: "Our average approval time is 4 hours. Many clients are approved and on the road same day.",
-                },
-              ].map(({ icon, title, desc }) => (
-                <div key={title} className="flex items-start gap-4 bg-[#f0fafb] border border-[#d0eef5] rounded-2xl p-5 hover:border-[#b8d8ee] transition-colors">
+              {whyFeatures.map(({ icon, title, desc }, i) => (
+                <div key={title || i} className="flex items-start gap-4 bg-[#f0fafb] border border-[#d0eef5] rounded-2xl p-5 hover:border-[#b8d8ee] transition-colors">
                   <div className="w-10 h-10 rounded-xl bg-[#005f78] flex items-center justify-center flex-shrink-0 shadow-sm shadow-[#b8d8ee]">
                     {icon}
                   </div>
@@ -287,46 +371,25 @@ export default function SharedSections({
         <div className="max-w-6xl mx-auto">
           <div className="mb-14">
             <span className="inline-block bg-[#d0eef5] text-[#002d3d] text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
-              How It Works
+              {processSubtitle}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-[#005f78] tracking-tight">
-              Our Process
+              {processTitle}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
-            {[
-              {
-                num: '01',
-                title: 'Discover',
-                desc: 'We analyse your complete financial position. We look beyond the asset to understand how new debt impacts your liquidity and future borrowing power.',
-              },
-              {
-                num: '02',
-                title: 'Structure',
-                desc: 'We engineer the deal. We map out the exact loan term, structure, and balloon payment required to keep your weekly repayments as low as possible.',
-              },
-              {
-                num: '03',
-                title: 'Compete',
-                desc: 'We take your file to our panel of multiple commercial lenders. We make the market fight for your business to secure the sharpest possible rate and conditions.',
-              },
-              {
-                num: '04',
-                title: 'Settle',
-                desc: 'We handle the red tape and push the paperwork across the line. The funds land in the account so you can pick up the keys and get back to work.',
-              },
-            ].map((step, index) => (
-              <div key={step.num} className="relative">
+            {processSteps.map((step, index) => (
+              <div key={step.num} className="relative h-full">
                 {index < 3 && (
                   <div className="hidden lg:block absolute top-[18px] left-[calc(50%+18px)] right-0 h-px bg-[#b8d8ee] z-0" />
                 )}
-                <div className="bg-white border border-[#d0eef5] rounded-2xl p-6 m-2 relative z-10 shadow-sm">
+                <div className="bg-white border border-[#d0eef5] rounded-2xl p-6 m-2 relative z-10 shadow-sm flex flex-col h-[calc(100%-1rem)]">
                   <div className="w-9 h-9 rounded-full bg-[#005f78] flex items-center justify-center mb-5 flex-shrink-0">
                     <span className="text-white text-xs font-bold">{step.num}</span>
                   </div>
                   <h3 className="text-[#0f172a] font-bold text-lg mb-3">{step.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{step.desc}</p>
+                  <p className="text-gray-600 text-xs leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -335,62 +398,64 @@ export default function SharedSections({
       </section>
 
       {/* ── M&M ADVANTAGE ── */}
-      <section className="py-16 md:py-24 px-6 md:px-12 relative overflow-hidden bg-white">
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 10% 60%, rgba(5,150,105,0.05) 0%, transparent 50%), radial-gradient(ellipse at 90% 30%, rgba(52,211,153,0.04) 0%, transparent 50%)' }} />
+      {!hideAdvantage && (
+        <section className="py-16 md:py-24 px-6 md:px-12 relative overflow-hidden bg-white">
+          <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 10% 60%, rgba(5,150,105,0.05) 0%, transparent 50%), radial-gradient(ellipse at 90% 30%, rgba(52,211,153,0.04) 0%, transparent 50%)' }} />
 
-        <div className="max-w-6xl mx-auto relative">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
-            <div>
-              <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">The Advantage</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
-                Why We Win<br /><span className="text-[#005f78]">Every Time</span>
-              </h2>
-            </div>
-            <p className="text-gray-500 md:max-w-sm text-base leading-relaxed md:pb-1">
-              We operate as an extension of your business — structuring your debt to defend your bottom line and keep your capital ready for the next move.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              {
-                Icon: NetworkIcon,
-                num: '01',
-                title: 'Leverage Our Network',
-                desc: 'One submission goes across our full panel of multiple lenders. They compete for your business — you get the sharpest rate.',
-              },
-              {
-                Icon: SpeedIcon,
-                num: '02',
-                title: 'Speed to Capital',
-                desc: "Market opportunities don't wait for banking bureaucracy. We cut through the red tape and get funds in your account when you need them.",
-              },
-              {
-                Icon: DonutIcon,
-                num: '03',
-                title: 'Strategic Leverage',
-                desc: 'Every deal is engineered to build your commercial credit strength — making your next funding round even faster when it is time to scale.',
-              },
-            ].map(({ Icon, num, title, desc }) => (
-              <div
-                key={title}
-                className="group relative rounded-3xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02] bg-[#f0fafb] border border-[#d0eef5]"
-              >
-                <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(5,150,105,0.4), transparent)' }} />
-                <span className="absolute top-5 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: 'rgba(5,150,105,0.07)' }}>{num}</span>
-                <div className="mb-7 w-[60px] h-[60px] rounded-2xl flex items-center justify-center bg-[#d0eef5]">
-                  <Icon />
-                </div>
-                <h3 className="text-[#0f172a] font-bold text-xl mb-3">{title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-6">{desc}</p>
-                <a href="#form" className="inline-flex items-center gap-1.5 text-[#005f78] text-xs font-bold tracking-widest uppercase transition-all hover:gap-3">
-                  Get started <span>→</span>
-                </a>
+          <div className="max-w-6xl mx-auto relative">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
+              <div>
+                <span className="inline-block text-xs font-bold tracking-widest uppercase mb-4 text-[#005f78]">The Advantage</span>
+                <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight leading-tight">
+                  Why We Win<br /><span className="text-[#005f78]">Every Time</span>
+                </h2>
               </div>
-            ))}
+              <p className="text-gray-500 md:max-w-sm text-base leading-relaxed md:pb-1">
+                We operate as an extension of your business — structuring your debt to defend your bottom line and keep your capital ready for the next move.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                {
+                  Icon: NetworkIcon,
+                  num: '01',
+                  title: 'Leverage Our Network',
+                  desc: 'One submission goes across our full panel of multiple lenders. They compete for your business — you get the sharpest rate.',
+                },
+                {
+                  Icon: SpeedIcon,
+                  num: '02',
+                  title: 'Speed to Capital',
+                  desc: "Market opportunities don't wait for banking bureaucracy. We cut through the red tape and get funds in your account when you need them.",
+                },
+                {
+                  Icon: DonutIcon,
+                  num: '03',
+                  title: 'Strategic Leverage',
+                  desc: 'Every deal is engineered to build your commercial credit strength — making your next funding round even faster when it is time to scale.',
+                },
+              ].map(({ Icon, num, title, desc }) => (
+                <div
+                  key={title}
+                  className="group relative rounded-3xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02] bg-[#f0fafb] border border-[#d0eef5]"
+                >
+                  <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(5,150,105,0.4), transparent)' }} />
+                  <span className="absolute top-5 right-6 text-8xl font-black leading-none select-none pointer-events-none" style={{ color: 'rgba(5,150,105,0.07)' }}>{num}</span>
+                  <div className="mb-7 w-[60px] h-[60px] rounded-2xl flex items-center justify-center bg-[#d0eef5]">
+                    <Icon />
+                  </div>
+                  <h3 className="text-[#0f172a] font-bold text-xl mb-3">{title}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">{desc}</p>
+                  <a href="#form" className="inline-flex items-center gap-1.5 text-[#005f78] text-xs font-bold tracking-widest uppercase transition-all hover:gap-3">
+                    Get started <span>→</span>
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── WHY AUSSIES TRUST US ── */}
       <section className="py-16 md:py-24 overflow-hidden bg-[#f8fafc]">
@@ -504,15 +569,15 @@ export default function SharedSections({
 
         <div className="max-w-6xl mx-auto relative grid md:grid-cols-2 gap-10 items-center">
           {/* Left — text + CTA */}
-          <div>
-            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-5 text-white">Before You Decide</span>
+          <div className={ctaStats.length === 0 ? "col-span-1 md:col-span-2 text-center flex flex-col items-center" : ""}>
+            <span className="inline-block text-xs font-bold tracking-widest uppercase mb-5 text-white">{ctaSubtitle}</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
-              Before you talk<br />to a bank,<br />talk to us
+              {ctaHeading}
             </h2>
-            <p className="text-white/90 text-base mb-10 leading-relaxed max-w-sm">
-              Whether the car or truck is on the lot or still being negotiated, we&apos;ll line up finance that fits your needs and doesn&apos;t box you in later.
+            <p className={`text-white/90 text-base mb-10 leading-relaxed ${ctaStats.length === 0 ? "max-w-2xl" : "max-w-sm"}`}>
+              {ctaDescription}
             </p>
-            <div className="flex flex-col items-start gap-5">
+            <div className={`flex flex-col gap-5 ${ctaStats.length === 0 ? "items-center sm:flex-row" : "items-start"}`}>
               <a
                 href="#form"
                 className="inline-flex items-center gap-2 sm:gap-3 bg-white hover:bg-gray-50 text-[#004d62] font-bold px-5 py-3.5 sm:px-8 sm:py-4 rounded-full transition-all text-sm sm:text-base whitespace-nowrap shadow-xl shadow-[#005f78]/20 hover:shadow-2xl hover:scale-[1.02]"
@@ -531,63 +596,34 @@ export default function SharedSections({
                     <span className="text-[#005f78] font-bold text-sm">5.0</span>
                     <div className="flex gap-0.5">{[0,1,2,3,4].map(i => <StarIcon key={i} />)}</div>
                   </div>
-                  <p className="text-gray-500 text-xs">Based on 84 Google reviews</p>
+                  <p className="text-gray-500 text-xs text-left">Based on 84 Google reviews</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right — stat cards */}
-          <div className="flex flex-col gap-4">
-            {[
-              {
-                icon: (
-                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                ),
-                stat: '4 Hours',
-                title: 'Average approval',
-                sub: 'From application to approved — same day in most cases',
-              },
-              {
-                icon: (
-                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                ),
-                stat: 'Multiple',
-                title: 'Lenders',
-                sub: 'All competing to give you the sharpest possible rate',
-              },
-              {
-                icon: (
-                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                ),
-                stat: '$0',
-                title: 'Hidden fees, ever',
-                sub: '100% credit score safe — no hard enquiry to check your options',
-              },
-            ].map(card => (
-              <div
-                key={card.stat}
-                className="flex items-center gap-5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-5 transition-colors"
-              >
-                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                  {card.icon}
-                </div>
-                <div>
-                  <div className="flex items-baseline gap-2 mb-0.5">
-                    <span className="text-white font-bold text-xl leading-none">{card.stat}</span>
-                    <span className="text-white font-semibold text-sm">{card.title}</span>
+          {ctaStats.length > 0 && (
+            <div className="flex flex-col gap-4">
+              {ctaStats.map(card => (
+                <div
+                  key={card.stat}
+                  className="flex items-center gap-5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-5 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                    {card.icon}
                   </div>
-                  <p className="text-white/80 text-xs leading-relaxed">{card.sub}</p>
+                  <div>
+                    <div className="flex items-baseline gap-2 mb-0.5">
+                      <span className="text-white font-bold text-2xl">{card.stat}</span>
+                      <span className="text-white/90 font-semibold text-sm">{card.title}</span>
+                    </div>
+                    <p className="text-white/70 text-xs leading-relaxed">{card.sub}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
