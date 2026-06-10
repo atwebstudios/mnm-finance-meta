@@ -156,7 +156,78 @@ export default function SMSFPage() {
         </div>
       </section>
 
-      <SharedSections hideClientSections faqs={smsfFaqs} tickerItems={['SMSF Property Finance', 'Residential & Commercial', 'Specialist SMSF Lenders']} />
+      <SharedSections
+        hideClientSections
+        faqs={smsfFaqs}
+        tickerItems={['SMSF Property Finance', 'Residential & Commercial', 'Specialist SMSF Lenders']}
+        processTitle="Application Process for SMSF Property Finance"
+        processSubtitle="Your SMSF Journey"
+        processSteps={[
+          {
+            num: '01',
+            title: 'Verify Your Eligibility',
+            desc: 'We confirm your fund meets the corporate trustee requirements and that the property is a residential investment (no commercial). We review your trust deed for borrowing authority and ensure your investment strategy supports property acquisition under LRBA lending rules.',
+          },
+          {
+            num: '02',
+            title: 'Consult a Specialist',
+            desc: 'Our SMSF lending specialists walk you through the structure — trustee obligations, bare trust setup, guarantor requirements — and map out the documentation you need to avoid unnecessary delays.',
+          },
+          {
+            num: '03',
+            title: 'Prepare Your Documents',
+            desc: 'We help you gather and certify the key documents: SMSF trust deed, bare trust deed, investment strategy, company trustee records, member identification, and your signed property contract.',
+          },
+          {
+            num: '04',
+            title: 'Submit & Settle',
+            desc: 'We lodge your SMSF loan application with the right lender, manage all compliance validations, upload supporting documents, and push through to credit approval and settlement — start to finish.',
+          },
+        ]}
+        ctaSubtitle="Your Next Step"
+        ctaHeading={<>Ready to take the<br />next step for<br />SMSF loans?</>}
+        ctaDescription="Book a chat and one of our SMSF property lending specialists will be in touch to guide you through the entire process."
+        ctaStats={[]}
+        hideComparison
+        heroStats={[
+          { value: 'Expert', label: 'SMSF Guidance' },
+          { value: '4 hrs', label: 'Average approval time' },
+          { value: '5.0 ★', label: 'Google rating · 84 reviews' },
+          { value: 'LRBA', label: '100% Compliant Structures' },
+        ]}
+        whyTitle={<>Secure. Compliant.<br />Built for SMSF investors.</>}
+        whyDesc="We don't just find you an SMSF loan — we engineer the right LRBA structure so your fund stays strictly compliant, your personal assets stay protected, and your retirement strategy stays on track."
+        whyFeatures={[
+          {
+            icon: (
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            ),
+            title: 'Specialist Lender Panel',
+            desc: "Access specialist SMSF lenders to secure highly competitive rates on both residential and commercial property.",
+          },
+          {
+            icon: (
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            ),
+            title: '100% Fully Compliant',
+            desc: "We handle all complex LRBA requirements to ensure your loan structure strictly complies with superannuation laws.",
+          },
+          {
+            icon: (
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            ),
+            title: 'Expert Structuring Advice',
+            desc: "We work closely with your accountant to perfectly align your property finance with your retirement wealth strategy.",
+          },
+        ]}
+        hideAdvantage
+      />
     </div>
   )
 }
